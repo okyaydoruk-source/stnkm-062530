@@ -21,8 +21,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 h2{font-size:21px;margin:0 0 6px;color:var(--act);font-weight:700}
 h3{font-size:16px;margin:0;font-weight:700}
 .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-.tabs button{flex:1;border:0;border-top:3px solid transparent;background:#fff;color:var(--mu);font:inherit;font-size:12.5px;font-weight:600;min-height:54px;padding:6px 1px;line-height:1.15;overflow-wrap:anywhere}
-.tabs button.on{color:var(--act);border-top-color:var(--ac)}
+.tabs{gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#eef2f6}
+.tabs button{flex:1;border:1px solid #b9c4cf;border-radius:3px;background:#fff;color:var(--mu);font:inherit;font-size:12.5px;font-weight:600;min-height:48px;padding:6px 1px;line-height:1.15;overflow-wrap:anywhere}
+.tabs button.on{color:#fff;background:var(--ac);border-color:var(--ac)}
 .card{background:#fff;border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:3px;padding:13px 14px;margin-bottom:12px}
 .card.plain{border-left:1px solid var(--bd)}
 .sec{margin:0 -14px 10px;padding:6px 14px;background:var(--ac);color:#fff;font-weight:700;font-size:14px;letter-spacing:.02em;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -88,15 +89,30 @@ details>summary{cursor:pointer;color:var(--act);padding:6px 0;font-weight:600}
 .qa .src{font-size:12.5px;color:var(--mu);margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .qa .src a{color:var(--act)}
 .st-t{border-color:var(--ac);color:var(--act)}.st-s{border-color:#7a5a00;color:#7a5a00}.st-p{border-color:var(--wn);color:var(--wn)}.st-n{border-color:var(--mu);color:var(--mu)}
-.doc{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e8e8e8}
-.doc:last-child{border:0}.doc .dn{flex:1;font-size:15px;line-height:1.25}.doc .dn small{display:block;color:var(--mu);font-size:12.5px}
+.doc{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:9px 10px;margin:0 0 8px;border:1px solid #bcc7d2;border-left:3px solid var(--ac);border-radius:3px;background:#fff}.doc .dn{flex:1;font-size:15px;line-height:1.25}.doc .dn small{display:block;color:var(--mu);font-size:12.5px}
 .qrbox{display:flex;justify-content:center;padding:10px 0}
 .qrbox svg{width:min(78vw,320px);height:auto;border:1px solid var(--bd)}
 .cs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 @media print{.tabs,header{display:none}}
+
+#bsk{border:2px solid var(--ac)}
+#bsk .doc{background:#f3f6f9}
+.ed{margin-top:12px;border-top:1px solid var(--bd);padding-top:8px}.ed summary{font-weight:600;color:var(--act);cursor:pointer;padding:6px 0}
+.addall{width:100%;margin:2px 0 10px;padding:9px 10px;font-weight:600}
+
+.toast.go{pointer-events:auto}.tgo{margin-left:10px;border:1px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:700;padding:4px 10px;border-radius:3px}
+.tgt{margin-top:12px;padding:8px 10px;background:var(--soft);border:1px solid var(--bd);border-radius:3px}.tgt label{margin-top:0}
+button.act#add,button.act#sadd,button.act#gadd{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:4;box-shadow:0 -6px 10px #fff}
+.pstrip{align-items:end}.pstrip .sec2{width:100%}
+select,input,textarea{min-height:48px}
+.card{margin-bottom:16px}label{margin-top:12px}
+button.sm,.doc a{min-height:40px}
+#ebar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff7e0;border:1px solid #e0b252;border-left:3px solid #e0a020;border-radius:3px;padding:8px 10px;margin-bottom:12px;font-size:14px}#ebar[hidden]{display:none}#ebar button{border:1px solid var(--act);background:#fff;color:var(--act);font:inherit;font-weight:600;padding:6px 10px;border-radius:3px;min-height:40px}
+.edb{color:var(--act)!important;margin-right:14px}
+.es{display:flex;justify-content:space-between;padding:6px 0;font-weight:600}
 </style></head><body>
 <header><div id="logo"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="60.5 185.5 721.0 224.5" role="img" aria-label="Stenkim construction chemicals"><path fill="#0076c0" d="M 188.7 203.0 C 201.3 211.2 213.3 221.6 222.9 232.7 C 225.3 235.5 226.8 237.4 227.3 237.9 C 225.6 236.4 223.9 234.8 222.2 233.2 C 212.2 223.3 202.8 215.6 194.0 209.9 C 181.3 201.8 170.0 197.6 159.6 197.4 C 148.7 197.1 141.6 201.2 138.7 210.2 C 136.3 217.7 137.3 226.1 142.1 235.0 C 143.0 236.6 143.9 238.2 145.0 239.9 C 149.5 246.6 155.4 253.9 162.7 262.0 C 170.5 270.6 175.8 277.5 178.5 282.3 C 181.2 287.2 182.4 291.7 181.9 295.7 C 181.3 300.8 178.5 303.9 173.5 304.8 C 168.3 305.7 162.4 304.1 155.8 300.0 C 145.2 293.4 135.0 282.6 125.7 268.2 C 109.5 243.7 103.7 219.3 110.9 203.2 C 121.2 180.0 155.5 181.6 188.7 203.0 M 70.0 206.0 L 78.9 192.0 C 63.6 217.4 74.6 260.1 107.2 299.0 C 122.3 318.0 137.8 332.5 153.3 342.0 C 173.5 354.4 190.9 357.7 205.1 352.3 C 218.3 347.2 224.4 336.2 224.3 320.1 C 224.2 308.2 220.9 297.3 214.6 287.1 C 213.5 285.3 212.4 283.5 211.1 281.7 C 206.1 274.8 200.1 267.7 192.9 260.1 C 185.4 252.1 180.5 246.1 178.1 242.0 C 175.7 238.0 174.8 234.6 175.2 231.8 C 175.8 228.5 178.1 226.8 182.0 226.8 C 185.9 226.8 190.3 228.4 195.3 231.5 C 203.2 236.6 211.6 244.5 220.4 255.6 C 222.4 258.0 224.3 260.5 226.3 263.3 C 239.8 281.9 249.4 303.4 251.0 323.3 C 254.8 369.2 215.7 389.3 161.8 356.3 C 137.6 341.4 117.2 318.1 102.7 295.4 C 118.5 324.7 145.8 354.1 176.6 372.9 C 220.1 399.5 253.7 397.0 269.5 376.5 L 263.0 386.8 C 249.2 412.2 213.6 417.5 166.5 388.7 C 152.9 380.4 140.3 370.2 129.2 358.8 C 122.0 351.8 115.0 344.1 108.2 335.7 C 91.1 314.6 78.4 292.8 70.7 272.9 C 60.0 247.8 58.9 224.3 68.5 208.2 Z M 70.0 206.0 "/><path fill="#0994dc" d="M 312.4 387.3 C 309.8 388.5 307.5 389.1 305.4 389.1 C 301.8 389.1 299.1 388.1 297.3 386.0 C 295.4 384.0 294.5 381.2 294.5 377.7 C 294.5 374.2 295.5 371.4 297.3 369.3 C 299.2 367.2 301.9 366.1 305.4 366.1 C 307.6 366.1 310.0 366.7 312.4 367.9 L 312.4 372.1 L 312.2 372.1 C 309.9 370.2 307.5 369.3 305.2 369.3 C 302.8 369.3 301.1 370.1 299.9 371.8 C 298.9 373.3 298.4 375.2 298.4 377.7 C 298.4 380.1 298.9 382.0 299.9 383.5 C 301.1 385.1 302.8 385.9 305.2 385.9 C 306.7 385.9 308.2 385.6 309.6 384.9 C 310.6 384.3 311.5 383.8 312.2 383.2 L 312.4 383.2 Z M 312.4 387.3 "/><path fill="#0994dc" d="M 336.0 377.6 C 336.0 381.0 335.1 383.8 333.5 385.9 C 331.7 388.1 329.1 389.3 325.8 389.3 C 322.5 389.3 319.9 388.1 318.1 385.9 C 316.4 383.8 315.6 381.0 315.6 377.6 C 315.6 374.2 316.4 371.5 318.1 369.4 C 319.9 367.1 322.5 366.0 325.8 366.0 C 329.1 366.0 331.7 367.1 333.5 369.4 C 335.1 371.5 336.0 374.3 336.0 377.6 M 332.1 377.6 C 332.1 372.0 330.0 369.2 325.8 369.2 C 321.6 369.2 319.4 372.0 319.4 377.6 C 319.4 380.0 319.9 382.0 320.8 383.4 C 321.9 385.2 323.5 386.1 325.8 386.1 C 328.1 386.1 329.7 385.2 330.8 383.4 C 331.7 382.0 332.1 380.0 332.1 377.6 "/><path fill="#0994dc" d="M 360.2 388.7 L 356.4 388.7 L 356.4 376.1 C 356.4 373.7 356.2 372.1 355.6 371.2 C 354.9 370.1 353.7 369.5 351.8 369.5 C 349.9 369.5 347.7 370.4 345.4 372.2 L 345.4 388.7 L 341.7 388.7 L 341.7 366.6 L 345.4 366.6 L 345.4 369.1 C 347.9 367.0 350.4 366.0 352.8 366.0 C 357.7 366.0 360.2 368.8 360.2 374.3 Z M 360.2 388.7 "/><path fill="#0994dc" d="M 383.1 382.3 C 383.1 384.6 382.0 386.4 380.0 387.6 C 378.3 388.7 376.2 389.2 373.7 389.2 C 370.9 389.2 368.3 388.6 365.8 387.3 L 365.8 383.2 L 366.0 383.2 C 368.6 385.1 371.2 386.0 374.1 386.0 C 377.5 386.0 379.3 385.0 379.3 382.8 C 379.3 381.8 378.9 381.0 378.2 380.5 C 377.7 380.2 376.8 379.9 375.6 379.7 C 374.8 379.5 373.4 379.2 371.2 378.7 C 367.7 377.8 365.9 375.9 365.9 372.8 C 365.9 370.6 366.9 368.9 368.8 367.6 C 370.4 366.6 372.4 366.1 374.8 366.1 C 377.6 366.1 380.0 366.6 382.2 367.7 L 382.2 371.7 L 382.0 371.7 C 379.7 370.0 377.3 369.2 374.5 369.2 C 373.3 369.2 372.3 369.4 371.4 369.8 C 370.3 370.4 369.7 371.2 369.7 372.3 C 369.7 373.9 370.9 375.0 373.2 375.5 C 374.1 375.6 375.5 375.9 377.7 376.4 C 381.3 377.2 383.1 379.2 383.1 382.3 "/><path fill="#0994dc" d="M 399.8 388.5 C 398.2 388.9 396.7 389.1 395.3 389.1 C 390.7 389.1 388.4 386.5 388.4 381.4 L 388.4 369.7 L 385.9 369.7 L 385.9 366.6 L 388.4 366.6 L 388.4 360.3 L 392.2 360.3 L 392.2 366.6 L 399.8 366.6 L 399.8 369.7 L 392.2 369.7 L 392.2 379.8 C 392.2 382.0 392.4 383.5 392.8 384.3 C 393.4 385.3 394.5 385.8 396.3 385.8 C 397.4 385.8 398.5 385.6 399.6 385.1 L 399.8 385.1 Z M 399.8 388.5 "/><path fill="#0994dc" d="M 418.1 370.7 L 417.9 370.7 C 416.8 370.4 415.7 370.3 414.4 370.3 C 412.4 370.3 410.2 371.2 408.0 373 L 408.0 388.7 L 404.3 388.7 L 404.3 366.6 L 408.0 366.6 L 408.0 369.9 C 410.7 367.7 413.2 366.6 415.3 366.6 C 416.2 366.6 417.1 366.7 418.1 366.8 Z M 418.1 370.7 "/><path fill="#0994dc" d="M 439.8 388.7 L 436.1 388.7 L 436.1 386.2 C 433.5 388.2 431.1 389.3 428.7 389.3 C 426.2 389.3 424.4 388.5 423.1 386.9 C 422.0 385.5 421.4 383.5 421.4 380.9 L 421.4 366.6 L 425.1 366.6 L 425.1 379.2 C 425.1 381.5 425.4 383.2 425.9 384.1 C 426.6 385.2 427.9 385.7 429.8 385.7 C 431.7 385.7 433.9 384.8 436.1 383.1 L 436.1 366.6 L 439.8 366.6 Z M 439.8 388.7 "/><path fill="#0994dc" d="M 463.4 387.3 C 460.8 388.5 458.5 389.1 456.4 389.1 C 452.9 389.1 450.2 388.1 448.3 386.0 C 446.5 384.0 445.6 381.2 445.6 377.7 C 445.6 374.2 446.5 371.4 448.3 369.3 C 450.3 367.2 452.9 366.1 456.4 366.1 C 458.7 366.1 461.0 366.7 463.4 367.9 L 463.4 372.1 L 463.2 372.1 C 460.9 370.2 458.6 369.3 456.2 369.3 C 453.9 369.3 452.1 370.1 450.9 371.8 C 449.9 373.3 449.4 375.2 449.4 377.7 C 449.4 380.1 449.9 382.0 450.9 383.5 C 452.1 385.1 453.9 385.9 456.2 385.9 C 457.7 385.9 459.2 385.6 460.6 384.9 C 461.6 384.3 462.5 383.8 463.2 383.2 L 463.4 383.2 Z M 463.4 387.3 "/><path fill="#0994dc" d="M 479.6 388.5 C 478.1 388.9 476.6 389.1 475.2 389.1 C 470.6 389.1 468.3 386.5 468.3 381.4 L 468.3 369.7 L 465.8 369.7 L 465.8 366.6 L 468.3 366.6 L 468.3 360.3 L 472.0 360.3 L 472.0 366.6 L 479.6 366.6 L 479.6 369.7 L 472.0 369.7 L 472.0 379.8 C 472.0 382.0 472.2 383.5 472.6 384.3 C 473.2 385.3 474.4 385.8 476.1 385.8 C 477.2 385.8 478.3 385.6 479.4 385.1 L 479.6 385.1 Z M 479.6 388.5 "/><path fill="#0994dc" d="M 488.1 362.9 L 483.9 362.9 L 483.9 359.1 L 488.1 359.1 Z M 487.9 388.7 L 484.2 388.7 L 484.2 366.6 L 487.9 366.6 Z M 487.9 388.7 "/><path fill="#0994dc" d="M 514.0 377.6 C 514.0 381.0 513.2 383.8 511.5 385.9 C 509.7 388.1 507.2 389.3 503.9 389.3 C 500.5 389.3 498.0 388.1 496.2 385.9 C 494.5 383.8 493.7 381.0 493.7 377.6 C 493.7 374.2 494.5 371.5 496.2 369.4 C 498.0 367.1 500.5 366.0 503.9 366.0 C 507.2 366.0 509.7 367.1 511.5 369.4 C 513.2 371.5 514.0 374.3 514.0 377.6 M 510.2 377.6 C 510.2 372.0 508.1 369.2 503.9 369.2 C 499.6 369.2 497.5 372.0 497.5 377.6 C 497.5 380.0 497.9 382.0 498.8 383.4 C 499.9 385.2 501.6 386.1 503.9 386.1 C 506.1 386.1 507.8 385.2 508.9 383.4 C 509.7 382.0 510.2 380.0 510.2 377.6 "/><path fill="#0994dc" d="M 538.2 388.7 L 534.5 388.7 L 534.5 376.1 C 534.5 373.7 534.2 372.1 533.7 371.2 C 533.0 370.1 531.7 369.5 529.8 369.5 C 527.9 369.5 525.8 370.4 523.5 372.2 L 523.5 388.7 L 519.8 388.7 L 519.8 366.6 L 523.5 366.6 L 523.5 369.1 C 525.9 367.0 528.4 366.0 530.9 366.0 C 535.8 366.0 538.2 368.8 538.2 374.3 Z M 538.2 388.7 "/><path fill="#0994dc" d="M 575.9 387.3 C 573.3 388.5 570.9 389.1 568.8 389.1 C 565.3 389.1 562.6 388.1 560.7 386.0 C 558.9 384.0 558.0 381.2 558.0 377.7 C 558.0 374.2 558.9 371.4 560.8 369.3 C 562.7 367.2 565.4 366.1 568.8 366.1 C 571.1 366.1 573.4 366.7 575.9 367.9 L 575.9 372.1 L 575.7 372.1 C 573.3 370.2 571.0 369.3 568.6 369.3 C 566.3 369.3 564.5 370.1 563.4 371.8 C 562.3 373.3 561.8 375.2 561.8 377.7 C 561.8 380.1 562.3 382.0 563.4 383.5 C 564.5 385.1 566.3 385.9 568.6 385.9 C 570.2 385.9 571.6 385.6 573.0 384.9 C 574.1 384.3 574.9 383.8 575.7 383.2 L 575.9 383.2 Z M 575.9 387.3 "/><path fill="#0994dc" d="M 599.1 388.7 L 595.4 388.7 L 595.4 376.1 C 595.4 373.7 595.1 372.1 594.5 371.2 C 593.9 370.1 592.6 369.5 590.7 369.5 C 588.8 369.5 586.7 370.4 584.3 372.2 L 584.3 388.7 L 580.6 388.7 L 580.6 357.9 L 584.3 357.9 L 584.3 369.1 C 586.8 367.0 589.3 366.0 591.7 366.0 C 596.6 366.0 599.1 368.8 599.1 374.3 Z M 599.1 388.7 "/><path fill="#0994dc" d="M 624.7 378.0 L 608.4 378.0 C 608.4 380.5 609.1 382.4 610.5 383.8 C 611.9 385.2 613.8 385.9 616.3 385.9 C 617.5 385.9 618.9 385.7 620.4 385.2 C 622.0 384.7 623.2 384.0 624.0 383.3 L 624.2 383.3 L 624.2 387.3 C 621.3 388.6 618.7 389.2 616.3 389.2 C 612.6 389.2 609.8 388.2 607.8 386.2 C 605.7 384.2 604.7 381.4 604.7 377.8 C 604.7 374.3 605.6 371.5 607.4 369.4 C 609.3 367.1 612.0 366.0 615.4 366.0 C 618.4 366.0 620.8 366.9 622.4 368.7 C 623.9 370.5 624.7 372.9 624.7 376 Z M 621.1 375.2 C 621.0 371.1 619.1 369.1 615.2 369.1 C 613.3 369.1 611.7 369.6 610.5 370.7 C 609.3 371.8 608.6 373.3 608.4 375.2 Z M 621.1 375.2 "/><path fill="#0994dc" d="M 662.5 388.7 L 658.8 388.7 L 658.8 376.1 C 658.8 373.7 658.5 372.1 658.1 371.2 C 657.5 370.1 656.2 369.5 654.3 369.5 C 652.6 369.5 650.5 370.4 648.1 372.3 C 648.2 373 648.2 373.8 648.2 374.5 L 648.2 388.7 L 644.5 388.7 L 644.5 376.1 C 644.5 373.7 644.3 372.1 643.9 371.2 C 643.2 370.1 642 369.5 640.1 369.5 C 638.4 369.5 636.3 370.4 634.0 372.2 L 634.0 388.7 L 630.3 388.7 L 630.3 366.6 L 634.0 366.6 L 634.0 369.1 C 636.5 367.0 638.8 366.0 641.2 366.0 C 644.2 366.0 646.2 367.2 647.3 369.6 C 650.1 367.2 652.8 366.0 655.4 366.0 C 660.1 366.0 662.5 368.8 662.5 374.3 Z M 662.5 388.7 "/><path fill="#0994dc" d="M 673.6 362.9 L 669.4 362.9 L 669.4 359.1 L 673.6 359.1 Z M 673.4 388.7 L 669.7 388.7 L 669.7 366.6 L 673.4 366.6 Z M 673.4 388.7 "/><path fill="#0994dc" d="M 697.0 387.3 C 694.4 388.5 692.1 389.1 690.0 389.1 C 686.4 389.1 683.7 388.1 681.9 386.0 C 680.0 384.0 679.1 381.2 679.1 377.7 C 679.1 374.2 680.1 371.4 681.9 369.3 C 683.8 367.2 686.5 366.1 690.0 366.1 C 692.2 366.1 694.6 366.7 697.0 367.9 L 697.0 372.1 L 696.8 372.1 C 694.5 370.2 692.1 369.3 689.8 369.3 C 687.5 369.3 685.7 370.1 684.5 371.8 C 683.5 373.3 683.0 375.2 683.0 377.7 C 683.0 380.1 683.5 382.0 684.5 383.5 C 685.7 385.1 687.5 385.9 689.8 385.9 C 691.3 385.9 692.8 385.6 694.2 384.9 C 695.2 384.3 696.1 383.8 696.8 383.2 L 697.0 383.2 Z M 697.0 387.3 "/><path fill="#0994dc" d="M 718.9 388.7 L 715.2 388.7 L 715.2 386.3 C 714.6 386.8 713.6 387.4 712.3 388.2 C 710.7 388.9 709.1 389.3 707.3 389.3 C 705.3 389.3 703.6 388.6 702.2 387.3 C 700.9 386.0 700.2 384.3 700.2 382.3 C 700.2 379.2 701.6 377.0 704.3 375.8 C 706.3 374.9 709.9 374.3 715.2 374.1 L 715.2 373.5 C 715.2 371.9 714.6 370.7 713.4 370.1 C 712.5 369.6 711.1 369.3 709.3 369.3 C 707.3 369.3 704.9 369.8 702.3 370.8 L 702.1 370.8 L 702.1 367.1 C 704.6 366.4 707.0 366.1 709.3 366.1 C 715.7 366.1 718.9 368.6 718.9 373.7 Z M 715.2 383.2 L 715.2 377.1 C 713.2 377.2 711.9 377.3 711.4 377.3 C 709.8 377.5 708.5 377.7 707.6 378.0 C 705.2 378.6 704.0 380.0 704.0 382.0 C 704.0 384.5 705.6 385.8 708.6 385.8 C 710.8 385.8 713.0 384.9 715.2 383.2 "/><path fill="#0994dc" d="M 729.8 388.7 L 726.1 388.7 L 726.1 357.9 L 729.8 357.9 Z M 729.8 388.7 "/><path fill="#0994dc" d="M 752.9 382.3 C 752.9 384.6 751.9 386.4 749.8 387.6 C 748.1 388.7 746.1 389.2 743.6 389.2 C 740.8 389.2 738.1 388.6 735.7 387.3 L 735.7 383.2 L 735.9 383.2 C 738.4 385.1 741.1 386.0 743.9 386.0 C 747.4 386.0 749.1 385.0 749.1 382.8 C 749.1 381.8 748.8 381.0 748.0 380.5 C 747.5 380.2 746.7 379.9 745.5 379.7 C 744.7 379.5 743.2 379.2 741.1 378.7 C 737.6 377.8 735.8 375.9 735.8 372.8 C 735.8 370.6 736.7 368.9 738.7 367.6 C 740.3 366.6 742.3 366.1 744.7 366.1 C 747.4 366.1 749.9 366.6 752.0 367.7 L 752.0 371.7 L 751.8 371.7 C 749.6 370.0 747.1 369.2 744.4 369.2 C 743.2 369.2 742.1 369.4 741.2 369.8 C 740.1 370.4 739.6 371.2 739.6 372.3 C 739.6 373.9 740.7 375.0 743.1 375.5 C 743.9 375.6 745.4 375.9 747.5 376.4 C 751.1 377.2 752.9 379.2 752.9 382.3 "/><path fill="#93959a" d="M 758.6 225.2 C 756.4 227.5 755.3 230.1 755.3 233.3 C 755.3 236.5 756.4 239.2 758.6 241.4 C 760.8 243.6 763.5 244.7 766.6 244.7 C 769.8 244.7 772.4 243.6 774.7 241.4 C 776.9 239.2 778.0 236.5 778.0 233.3 C 778.0 230.1 776.9 227.5 774.7 225.2 C 772.4 223.0 769.8 221.9 766.6 221.9 C 763.5 221.9 760.8 223.0 758.6 225.2 M 776.0 242.7 C 773.4 245.3 770.3 246.6 766.6 246.6 C 763.0 246.6 759.8 245.3 757.3 242.7 C 754.7 240.1 753.4 237.0 753.4 233.3 C 753.4 229.7 754.7 226.6 757.3 224.0 C 759.9 221.4 763.0 220.1 766.6 220.1 C 770.3 220.1 773.4 221.4 776.0 224.0 C 778.6 226.5 779.8 229.6 779.8 233.3 C 779.8 237.0 778.6 240.1 776.0 242.7 M 769.1 228.3 C 768.5 227.9 767.4 227.8 766.0 227.8 L 763.8 227.8 L 763.8 233.0 L 766.1 233.0 C 767.2 233.0 768.0 232.9 768.6 232.7 C 769.6 232.3 770.1 231.5 770.1 230.4 C 770.1 229.4 769.7 228.6 769.1 228.3 M 766.4 226.0 C 768.2 226.0 769.5 226.2 770.3 226.5 C 771.8 227.1 772.6 228.4 772.6 230.2 C 772.6 231.5 772.1 232.4 771.1 233.1 C 770.6 233.4 769.9 233.6 769.0 233.8 C 770.2 233.9 771.0 234.4 771.5 235.2 C 772.1 236.0 772.3 236.7 772.3 237.4 L 772.3 238.5 C 772.3 238.8 772.4 239.2 772.4 239.6 C 772.4 240.0 772.4 240.2 772.5 240.3 L 772.6 240.5 L 770.2 240.5 C 770.2 240.5 770.2 240.4 770.2 240.4 C 770.1 240.3 770.1 240.3 770.1 240.2 L 770.1 239.7 L 770.1 238.6 C 770.1 236.9 769.6 235.8 768.7 235.3 C 768.2 234.9 767.2 234.8 765.9 234.8 L 763.8 234.8 L 763.8 240.5 L 761.3 240.5 L 761.3 226.0 Z M 766.4 226.0 "/><path fill="#93959a" d="M 689.6 266.5 L 689.6 265.3 C 689.6 263.2 689.1 261.7 688.0 260.7 C 687.1 259.6 685.8 259.0 684.1 259.0 C 682.3 259.0 680.9 259.6 679.8 260.7 C 678.8 261.7 678.3 263.5 678.3 265.9 L 678.3 337.4 C 674.7 337.0 664.5 337.4 652.4 337.4 L 652.4 270.9 C 652.4 265.0 653.2 260.3 654.7 256.9 C 656.8 252.3 660.2 248.6 665.0 245.9 C 669.7 243.2 675.8 241.8 683.1 241.8 L 720.0 241.8 C 727.3 241.8 733.2 242.8 737.7 244.6 C 742.1 246.5 745.7 249.4 748.3 253.4 C 751.0 257.4 752.3 262.6 752.3 268.9 L 752.3 337.4 L 726.6 337.4 L 726.6 265.3 C 726.6 263.2 726.1 261.7 725.0 260.7 C 724.1 259.6 722.8 259.0 721.1 259.0 C 719.3 259.0 717.8 259.6 716.8 260.7 C 715.8 261.7 715.3 263.5 715.3 265.9 L 715.3 337.4 L 702.5 337.3 L 689.6 337.4 L 689.4 270.9 C 689.4 269.3 689.5 267.9 689.6 266.5 "/><path fill="#93959a" d="M 357.5 260.6 L 357.5 243.6 L 366.4 243.6 L 366.4 226.2 L 392.1 226.2 L 392.1 243.6 L 403.6 243.6 L 403.6 260.6 L 392.1 260.6 L 392.1 312.2 C 392.1 315.3 392.7 317.4 393.7 318.6 C 394.9 319.7 396.7 320.3 399.2 320.3 L 403.6 320.3 L 403.6 337.2 C 399.5 337.3 396.2 337.4 393.7 337.4 C 386.1 337.4 380.7 336.9 377.6 335.9 C 374.5 334.9 372.2 333.5 370.5 331.7 C 368.9 329.8 367.8 327.6 367.2 325.2 C 366.7 322.7 366.4 318.9 366.4 313.7 L 366.4 260.6 Z M 357.5 260.6 "/><path fill="#93959a" d="M 548.8 337.4 L 548.8 220.1 L 574.5 220.1 L 574.5 286.1 L 588.5 243.6 L 613.6 243.6 L 598.6 285.3 L 614.8 337.4 L 588.5 337.4 L 574.5 288.2 L 574.5 337.4 Z M 548.8 337.4 "/><path fill="#93959a" d="M 619.3 220.1 L 645.6 220.1 L 645.6 237.3 L 619.3 237.3 Z M 619.3 243.6 L 645.6 243.6 L 645.6 337.4 L 619.3 337.4 Z M 619.3 243.6 "/><path fill="#93959a" d="M 516.1 337.4 L 516.1 265.3 C 516.1 263.2 515.6 261.7 514.5 260.7 C 513.6 259.6 512.3 259.0 510.6 259.0 C 508.8 259.0 507.4 259.6 506.3 260.7 C 505.3 261.7 504.8 263.5 504.8 265.9 L 504.8 337.4 C 501.2 337.0 491.0 337.4 478.9 337.4 L 478.9 270.9 C 478.9 265.0 479.7 260.3 481.2 256.9 C 483.3 252.3 486.7 248.6 491.5 245.9 C 496.2 243.2 502.3 241.8 509.6 241.8 C 516.9 241.8 522.7 242.8 527.2 244.6 C 531.6 246.5 535.2 249.4 537.8 253.4 C 540.5 257.4 541.8 262.6 541.8 268.9 L 541.8 337.4 C 531.8 337.4 519.3 337.0 516.1 337.4 "/><path fill="#93959a" d="M 352.3 276.6 L 326.9 276.6 L 326.9 265.8 C 326.9 263.3 326.4 261.5 325.3 260.3 C 324.2 259.0 322.8 258.4 321.0 258.4 C 319.3 258.4 317.9 259.0 316.9 260.1 C 315.9 261.2 315.3 262.9 315.3 265.0 C 315.3 267.7 316.1 270.0 317.6 271.8 C 319.1 273.6 324.0 277.1 332.4 282.2 C 339.1 286.3 343.5 289.4 345.7 291.4 C 347.9 293.5 349.6 295.8 350.7 298.3 C 352.1 301.9 352.8 305.9 352.8 310.4 C 352.8 319.9 350.1 327.1 344.7 332.2 C 339.2 337.3 331.1 339.8 320.3 339.8 C 316.2 339.8 312.3 339.4 308.8 338.5 C 305.2 337.7 302.1 336.5 299.4 334.9 C 296.9 333.3 294.9 331.4 293.4 329.2 C 292.0 327.1 290.9 324.5 290.3 321.5 C 290.0 320.0 289.8 316.9 289.8 312.2 L 289.8 300.7 L 315.5 300.7 L 315.5 316.8 C 315.5 318.9 316.0 320.4 316.9 321.4 C 317.8 322.4 319.2 322.9 320.9 322.9 C 322.9 322.9 324.4 322.3 325.4 321.0 C 326.4 319.8 327.0 317.4 327.0 314.1 C 327.0 310.8 326.4 308.1 325.2 306.1 C 324.5 304.8 322.9 303.4 320.6 301.9 C 319.7 301.2 314.8 298.1 305.8 292.5 C 298.9 288.3 294.5 284.6 292.4 281.5 C 290.3 278.3 289.3 274.1 289.3 268.9 C 289.3 263.5 290.1 259.1 291.9 255.8 C 293.1 253.3 295.1 251.0 297.8 248.7 C 300.5 246.5 303.4 244.9 306.5 243.9 C 310.9 242.5 315.9 241.8 321.6 241.8 C 328.8 241.8 334.8 242.9 339.5 245.1 C 344.2 247.3 347.5 250.2 349.4 253.8 C 351.3 257.3 352.2 261.2 352.3 265.5 Z M 352.3 276.6 "/><path fill="#93959a" d="M 471.1 293.8 L 434.4 293.8 L 434.4 314.1 C 434.4 317.2 434.9 319.4 435.8 320.5 C 436.7 321.6 438.1 322.2 439.8 322.2 C 441.4 322.2 442.8 321.6 443.7 320.6 C 444.7 319.5 445.2 317.8 445.2 315.5 L 445.2 300.7 L 471.1 300.7 L 471.1 312.1 C 471.1 321.1 468.5 328.0 463.4 332.8 C 458.2 337.5 450.3 339.8 439.6 339.8 C 433.1 339.8 427.7 338.9 423.5 337.2 C 419.3 335.4 416.0 333.0 413.5 329.9 C 411.6 327.5 410.2 324.5 409.2 320.8 C 408.6 318.5 408.3 315.2 408.3 310.8 L 408.3 269.7 C 408.3 261.3 411.0 254.5 416.4 249.4 C 421.8 244.4 429.5 241.8 439.4 241.8 C 447.7 241.8 454.2 243.1 458.9 245.8 C 463.6 248.5 466.9 252.1 468.9 256.6 C 470.4 259.9 471.1 265.7 471.1 273.9 Z M 434.4 277.8 L 445.2 277.8 L 445.2 264.4 C 445.2 262.5 444.8 261.1 443.9 260.3 C 443.0 259.4 441.7 259.0 439.8 259.0 C 438.0 259.0 436.6 259.4 435.7 260.4 C 434.8 261.2 434.4 262.5 434.4 264.4 Z M 434.4 277.8 "/></svg></div><div class="lg" role="group" aria-label="Language"><button id="lg-EN">EN</button><button id="lg-TR">TR</button></div></header>
-<div id="bn"></div>
+<div id="bn"></div><div id="ebar" hidden></div>
 <section id="v-k">
  <div id="ksw"><input id="ks" type="search" autocomplete="off" autocapitalize="off" enterkeyhint="search"></div>
  <div id="kv"></div>
@@ -193,6 +209,16 @@ nsi:["TDS: apply without primer on cement and asphalt concrete joints. For other
 nnone:["The TDS gives no primer recommendation for this product.","Bu ürün için TDS’de astar önerisi yok."]};
 
 /* ---------- state ---------- */
+let EDIT=null;const clone=o=>JSON.parse(JSON.stringify(o));
+function showEditBar(){const b=$("ebar");if(!b)return;if(!EDIT){b.hidden=true;return}b.hidden=false;b.innerHTML=`<span>${L("Editing","Düzenleniyor")}: <b>${esc(EDIT.title)}</b><br>${L("Change the values, then press Add to project to update the item.","Değerleri değiştirin, sonra kalemi güncellemek için Projeye ekle’ye basın.")}</span><button id="ebc">${L("Cancel","Vazgeç")}</button>`;$("ebc").onclick=()=>{EDIT=null;showEditBar()}}
+function commitEnt(ent,src){ent.src=src;const es=P().entries;
+ if(EDIT){const i=es.findIndex(x=>x.id===EDIT.id);if(i>=0){ent.id=EDIT.id;es[i]=ent}else es.push(ent);EDIT=null;showEditBar();P().ts=Date.now();save();drawTabs();toast(L("Item updated","Kalem güncellendi"));show("p");return}
+ es.push(ent);P().ts=Date.now();save();drawTabs();toastGo()}
+function editEnt(id){const e=P().entries.find(x=>x.id===id);if(!e||!e.src)return;const s=e.src;EDIT={id,title:e.title};showEditBar();
+ if(s.t==="j"){S.ui.j=clone(s.ui);buildJ();J.keys={};calcJ();show("c")}
+ else if(s.t==="s"){S.ui.s=clone(s.ui);buildS();show("s")}
+ else if(s.t==="g"){kview={m:"home"};show("k");openProduct(s.pid);genMode=s.f.gm||"a";const f=s.f;$("gm").value=genMode;Object.keys(f).forEach(k=>{const el=$(k);if(el&&k!=="gm")el.value=f[k]});genCalc()}
+ window.scrollTo(0,0)}
 function mkEnt(kind,title,sub,lines){return{id:uid(),kind,title,sub,lines,ts:Date.now()}}
 function oldLine(l,role){const sn=l.snap||{};
  return{id:l.id||uid(),role:role||"main",n:sn.n,rev:sn.rev,key:null,calc:{kg:sn.kgT!=null?sn.kgT:null,l:sn.lT!=null?sn.lT:null},ord:null,ab:null,spec:sn.spec||"",rng:sn.rng||"",m:sn.m!=null?sn.m:null,bags:null,packs:sn.packs,pack:sn.pack,pr:(l.s&&l.s.pr)||0,pu:(l.s&&l.s.pu)||"kg"}}
@@ -209,15 +235,17 @@ function migrate(){
 function normalize(){
  if(!S||typeof S.projects!=="object"||!S.projects)S={v:3,lg:"EN",cur:null,projects:{}};
  if(S.lg!=="TR")S.lg="EN";
- S.prices=S.prices||{};S.ab=S.ab||{};S.contacts=S.contacts||[];S.basket=S.basket||[];S.links=S.links||[];S.card=S.card||{};S.ui=S.ui||{};
+ S.prices=S.prices||{};S.ab=S.ab||{};S.contacts=S.contacts||[];S.basket=S.basket||[];S.links=S.links||[];{const d={first:"Doruk",last:"Okyay",title:"International Market Development Specialist",company:"Stenkim Construction Chemicals Inc.",phone:"+90 542 820 72 14",email:"doruk.okyay@stenkim.com.tr",site:"https://www.stenkim.com.tr",addr:""},c=S.card||{};Object.keys(d).forEach(k=>{if(!c[k]&&k!=="addr")c[k]=d[k]});S.card=c}S.ui=S.ui||{};
  if((S.v||1)<3)migrate();
- Object.values(S.projects).forEach(p=>{p.entries=p.entries||[];p.cur=p.cur||"EUR"});
+ Object.values(S.projects).forEach(p=>{p.entries=p.entries||[];p.cur=p.cur||"EUR";p.incoPl=p.incoPl||"";p.fr=+p.fr||0;p.ins=+p.ins||0;p.inco=p.inco||""});
  if(!S.cur||!S.projects[S.cur]){const k=Object.keys(S.projects);if(k.length)S.cur=k[0];else newProject(false)}}
 function load(){let raw=null;try{raw=localStorage.getItem(LS)}catch(e){storeOK=false}
  try{S=raw?JSON.parse(raw):null}catch(e){S=null}
  normalize()}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S));storeOK=true}catch(e){storeOK=false}}
-function newProject(sv=true){const id=uid(),n=Object.keys(S.projects).length+1;S.projects[id]={id,name:L("Project ","Proje ")+n,cur:"EUR",inco:"",notes:"",entries:[],ts:Date.now()};S.cur=id;if(sv)save()}
+const INCO=[["EXW","Ex Works","Fabrika Teslim",0],["FCA","Free Carrier","Taşıyıcıya Teslim",0],["CPT","Carriage Paid To","Taşıma Ödenmiş",0],["CIP","Carriage and Insurance Paid To","Taşıma ve Sigorta Ödenmiş",0],["DAP","Delivered at Place","Belirlenen Yerde Teslim",0],["DPU","Delivered at Place Unloaded","Boşaltılmış Olarak Teslim",0],["DDP","Delivered Duty Paid","Gümrük Vergisi Ödenmiş Teslim",0],["FAS","Free Alongside Ship","Gemi Yanında Teslim",1],["FOB","Free On Board","Gemide Teslim",1],["CFR","Cost and Freight","Mal Bedeli ve Navlun",1],["CIF","Cost, Insurance and Freight","Mal Bedeli, Sigorta ve Navlun",1]];
+const incoStr=p=>((p.inco||"")+" "+(p.incoPl||"")).trim();
+function newProject(sv=true){const id=uid(),n=Object.keys(S.projects).length+1;S.projects[id]={id,name:L("Project ","Proje ")+n,cur:"EUR",inco:"",incoPl:"",fr:0,ins:0,notes:"",entries:[],ts:Date.now()};S.cur=id;if(sv)save()}
 const P=()=>S.projects[S.cur];
 const hasData=()=>Object.values(S.projects).some(p=>p.entries.length)||Object.keys(S.prices).length>0||S.contacts.length>0||Object.keys(S.ab).length>0;
 
@@ -236,6 +264,10 @@ document.addEventListener("change",e=>{const t=e.target;if(!t||!t.classList||!t.
  if($("ss")&&$("v-s")&&$("sa")){buildS();calcS()}
  if(typeof curProd!=="undefined"&&curProd&&$("gPu")){const g=$("gPu");g.dataset.h="";const m=getPrice(curProd.id);$("gPr").value=m?m.pr:"";if(m)g.dataset.pu=m.pu;genCalc();if(m&&[...g.options].some(o=>o.value===m.pu))g.value=m.pu,genCalc()}
  document.querySelectorAll(".cursel").forEach(s=>{if(s!==t)s.value=t.value})});
+function tgtSel(){return `<div class="tgt"><label>${L("Adding to project","Eklenecek proje")}</label><select class="tgtsel">${psOpts()}</select></div>`}
+document.addEventListener("change",e=>{const t=e.target;if(!t||!t.classList||!t.classList.contains("tgtsel"))return;S.cur=t.value;save();drawTabs();
+ const cs=document.querySelector(".cursel");if(cs){cs.value=P().cur;cs.dispatchEvent(new Event("change",{bubbles:true}))}
+ document.querySelectorAll(".tgtsel").forEach(s=>{s.innerHTML=psOpts()})});
 const isPcs=p=>!!p&&/cartridge|kartu[sş]|tube|sausage|sosis/i.test(p.n||"");
 const unitOpts=(p,T)=>{const o=[["kg",T+"/kg"],["L",T+"/L"]];if(isPcs(p))o.push(["pc",T+"/"+L("pcs","adet")]);return o};
 function packLabel(p,lg){if(!p)return"";lg=lg||S.lg;const tr=lg==="TR",k=KIND.find(x=>x[0].test(p.n));const w=k?(tr?k[2]:k[1]):(tr?"ambalaj":"pack");const nf=n=>Number(n).toLocaleString(tr?"tr-TR":"en-US",{maximumFractionDigits:1});return(p.kg?nf(p.kg)+" kg":(p.l<1?nf(p.l*1000)+" mL":nf(p.l)+" L"))+" "+w}
@@ -311,6 +343,12 @@ const DOCN={T:["TDS","Teknik föy (TDS)"],D:["DoP","DoP"],M:["Application method
 function docUrl(id,code){const k=code[0],l=code.slice(1),s=id.replace("zemin-sistemleri-","");
  return BASE+({T:`tds/${id}-${l}.pdf`,D:`dop/${id}.pdf`,M:`uygulama/${s}-method-${l}.pdf`,C:`uygulama/${s}-checklist-${l}.pdf`,S:`uygulama/${s}-spec-${l}.pdf`})[k]}
 function docList(id){return(DOCS[id]||"").split(" ").filter(Boolean).sort((a,b)=>"TDMCS".indexOf(a[0])-"TDMCS".indexOf(b[0])||(a.slice(1)==="en"?-1:1))}
+const docVisible=c=>{const l=c.slice(1);return !l||!!S.ui.allDocs||l===(S.lg==="TR"?"tr":"en")};
+const docFilter=id=>docList(id).filter(docVisible);
+const langBtn=(hidden)=>hidden||S.ui.allDocs?`<button class="sm" data-alld style="margin:6px 0">${S.ui.allDocs?L("Show only the app language","Sadece uygulama dilini göster"):L("Show other language too","Diğer dili de göster")}</button>`:"";
+function docLine(id,code,nm,showName){const u=docUrl(id,code),t=docLabel(id,code,nm);return `<div class="doc"><div class="dn">${esc(docLabel(id,code,showName?nm:""))}</div><a class="sm" style="text-decoration:none;display:inline-flex;align-items:center;border:1px solid var(--ac);border-radius:3px;padding:4px 10px;color:var(--act);font-weight:600;font-size:14px" href="${u}" target="_blank" rel="noopener">${L("Open","Aç")}</a><button class="sm" data-bk="${esc(u)}" data-t="${esc(t)}"></button></div>`}
+function refreshDocViews(){if($("dcard")&&curProd)docsCard(curProd);if($("sdoc")&&$("sa"))calcS();if($("jdoc"))calcJ()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-alld]");if(!b)return;S.ui.allDocs=!S.ui.allDocs;save();refreshDocViews();if(typeof renderDocs==="function"&&$("bsk"))renderDocs()});
 function docLabel(id,code,name){const k=code[0],l=code.slice(1);return(name?name+" · ":"")+L(DOCN[k][0],DOCN[k][1])+(l?" "+l.toUpperCase():"")}
 const CATALOGS=[
  {t:["Sealants catalog","Derz dolgu kataloğu"],l:"EN",u:"kataloglar/stenseal_en.pdf"},
@@ -320,12 +358,17 @@ const CATALOGS=[
  {t:["Terrazzo catalog","Terrazzo kataloğu"],l:"EN",u:"kataloglar/terrazzo_en.pdf"},
  {t:["Concrete pavement solutions catalog","Beton saha çözümleri kataloğu"],l:"TR",u:"kataloglar/beton_saha_cozumleri_tr.pdf"}];
 function inBasket(u){return S.basket.some(b=>b.u===u)}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-addgrp]");if(!g)return;const box=g.previousElementSibling;if(!box)return;
+ const bs=[...box.querySelectorAll("[data-bk]")];if(!bs.length)return;const allIn=bs.every(b=>inBasket(b.dataset.bk));
+ bs.forEach(b=>{const i=S.basket.findIndex(x=>x.u===b.dataset.bk);if(allIn){if(i>=0)S.basket.splice(i,1)}else if(i<0)S.basket.push({t:b.dataset.t,u:b.dataset.bk})});save();updBasket()});
+function grpBtn(label){return `<button class="sm addall" data-addgrp data-l="${esc(label)}"></button>`}
 function toggleBasket(t,u){const i=S.basket.findIndex(b=>b.u===u);if(i>=0)S.basket.splice(i,1);else S.basket.push({t,u});save();updBasket()}
 
 /* ================= shell ================= */
 const TABS=["k","c","s","q","p","m"];
 const tabName=()=>({k:L("Home","Ana sayfa"),c:L("Joints","Derz"),s:L("Floors","Zemin"),q:L("Q&A","Sorular"),p:L("Project","Proje"),m:L("More","Diğer")});
-let tt;function toast(m){const e=$("ts");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1800)}
+let tt;function toast(m){const e=$("ts");e.classList.remove("go");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1800)}
+function toastGo(){const e=$("ts");e.innerHTML=`${esc(L("Added to project","Projeye eklendi"))} <button id="tgo" class="tgo">${L("View project","Projeyi gör")}</button>`;e.classList.add("on","go");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on","go"),4000);$("tgo").onclick=()=>{e.classList.remove("on","go");show("p")}}
 async function copy(txt){try{await navigator.clipboard.writeText(txt);return true}catch(e){const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}}
 function drawTabs(){const n=tabName(),ne=P().entries.length;
  $("tabs").innerHTML=TABS.map(k=>`<button id="tb-${k}" class="${tab===k?"on":""}">${k==="p"?n.p+(ne?` (${ne})`:""):n[k]}</button>`).join("");
@@ -415,14 +458,14 @@ function openProduct(id){const x=CBY[id];if(!x)return;curProd=x;const tr=S.lg===
  $("kb").onclick=backFromProd;
  if(pi>=0)$("kjo").onclick=()=>{S.ui.j=S.ui.j||{};S.ui.j.pid=pi;S.ui.j.pk=0;buildJ();show("c")};
  genUI(x);docsCard(x)}
-function docsCard(x){const codes=docList(x.id),nm=pname(x);
+function docsCard(x){const codes=docFilter(x.id),nm=pname(x);
  let h=`<div class="sec">${L("Documents","Dokümanlar")}</div>`;
- if(!codes.length)h+=`<div class="note">${L("No documents on the live site for this product.","Bu ürün için canlı sitede doküman yok.")}</div>`;
- h+=codes.map(c=>{const u=docUrl(x.id,c),t=docLabel(x.id,c,nm);return `<div class="doc"><div class="dn">${esc(docLabel(x.id,c))}</div><a class="sm" style="text-decoration:none;display:inline-flex;align-items:center;border:1px solid var(--ac);border-radius:3px;padding:4px 10px;color:var(--act);font-weight:600;font-size:14px" href="${u}" target="_blank" rel="noopener">${L("Open","Aç")}</a><button class="sm" data-bk="${esc(u)}" data-t="${esc(t)}"></button></div>`}).join("");
+ if(!docList(x.id).length)h+=`<div class="note">${L("No documents on the live site for this product.","Bu ürün için canlı sitede doküman yok.")}</div>`;
+ h+=codes.map(c=>docLine(x.id,c,nm)).join("")+langBtn(docList(x.id).length>codes.length);
  h+=`<div class="doc"><div class="dn">${L("Product page","Ürün sayfası")}<small>${L("live website","canlı web sitesi")}</small></div><a style="text-decoration:none;display:inline-flex;align-items:center;border:1px solid var(--ac);border-radius:3px;padding:4px 10px;color:var(--act);font-weight:600;font-size:14px" href="${BASE}${S.lg==="TR"?"urunler/":"en/products/"}${x.id}/" target="_blank" rel="noopener">${L("Open","Aç")}</a><button class="sm" data-bk="${BASE}${S.lg==="TR"?"urunler/":"en/products/"}${x.id}/" data-t="${esc(nm)}"></button></div>`;
  h+=`<div class="note">${L("“Add” puts the link in the message under Catalogs and documents.","“Ekle”, bağlantıyı Kataloglar ve dokümanlar bölümündeki mesaja koyar.")}</div>`;
  $("dcard").innerHTML=h;updBasket()}
-function updBasket(){document.querySelectorAll("[data-bk]").forEach(b=>{const on=inBasket(b.dataset.bk);b.textContent=on?L("Added","Eklendi"):L("Add","Ekle");b.classList.toggle("on",on)});if($("bsk"))renderBasket()}
+function updBasket(){document.querySelectorAll("[data-addgrp]").forEach(g=>{const box=g.previousElementSibling,bs=box?[...box.querySelectorAll("[data-bk]")]:[],all=bs.length&&bs.every(b=>inBasket(b.dataset.bk));g.textContent=(all?L("Remove all: ","Hepsini çıkar: "):L("Add all: ","Hepsini ekle: "))+g.dataset.l});document.querySelectorAll("[data-bk]").forEach(b=>{const on=inBasket(b.dataset.bk);b.textContent=on?L("Added","Eklendi"):L("Add","Ekle");b.classList.toggle("on",on)});if($("bsk"))renderBasket()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-bk]");if(b&&b.tagName==="BUTTON")toggleBasket(b.dataset.t,b.dataset.bk)});
 
 /* ----- generic quantity calculator (catalog product) ----- */
@@ -441,7 +484,7 @@ function genUI(x){genCalc.ab=null;const r=parseRate(x.rate);
  <div id="gab"></div></div><div class="card"><div class="sec">${L("Result","Sonuç")}</div><div id="gout"></div></div>
  <div class="card"><div class="sec">${L("Price","Fiyat")}</div>${curSel("cs-g")}<div class="row"><div><label>${L("Unit price (optional)","Birim fiyat (isteğe bağlı)")}</label><input id="gPr" type="text" inputmode="decimal" value="${mem?mem.pr:""}"></div><div><label>${L("Price per","Fiyat birimi")}</label><select id="gPu"><option value="kg">${esc(P().cur)}/kg</option><option value="L">${esc(P().cur)}/L</option></select></div></div>
  <div id="gcost"></div>
- <button class="act" id="gadd" disabled>${L("Add to project","Projeye ekle")}</button></div>`;
+ ${tgtSel()}<button class="act" id="gadd" disabled>${L("Add to project","Projeye ekle")}</button></div>`;
  if(mem)$("gPu").value=mem.pu;
  $("gm").value=genMode;
  ["gm","gA","gC","gR","gU","gV","gE","gD","gQ","gQU","gW","gP","gPr","gPu"].forEach(i=>{const e=$(i);if(e){e.addEventListener("input",genCalc);e.addEventListener("change",genCalc)}});
@@ -487,7 +530,7 @@ function genCost(){const x=curProd;if(!x||!GL){$("gcost").innerHTML="";return}
  $("gcost").innerHTML=pr>0?(c!=null?`<div class="big hl"><span>${L("Cost","Maliyet")}${GL.ord?" ("+L("ordered quantity","sipariş miktarı")+")":""}</span><b>${money(c)} ${esc(P().cur)}</b></div>`:`<div class="note wn">${L("This unit cannot be calculated without a density","Yoğunluk olmadan bu birim hesaplanamaz")}</div>`):""}
 function genAdd(){if(!GL||!curProd)return;const x=curProd,pr=num($("gPr")),pu=$("gPu").value;
  const ln={id:uid(),role:"main",n:x.n,rev:x.rev,key:x.id,calc:{kg:GL.kg,l:GL.lt},ord:GL.ord,ab:GL.ab||null,spec:GL.spec,pr,pu};
- P().entries.push(mkEnt("item",pname(x),GL.spec,[ln]));P().ts=Date.now();save();drawTabs();toast(L("Added to project","Projeye eklendi"))}
+ commitEnt(mkEnt("item",pname(x),GL.spec,[ln]),{t:"g",pid:x.id,f:Object.fromEntries(["gm","gA","gC","gR","gU","gV","gE","gD","gQ","gQU","gW","gP"].filter(k=>$(k)).map(k=>[k,$(k).value]))})}
 document.addEventListener("input",e=>{if(e.target&&(e.target.id==="gPr"||e.target.id==="gPu"))genCost()});
 
 /* ================= joints ================= */
@@ -516,7 +559,8 @@ function buildJ(){const u=ju();
  <div class="card" id="jrc"><div class="sec">${L("Backer rod","Backer rod (fitil)")}</div>
   <label class="ck" style="margin-top:0!important"><input type="checkbox" id="inR"><span>${L("Add backer rod to project","Backer rod’u projeye ekle")}</span></label>
   <div id="jro"></div><div class="row"><div><label>${L("Price (optional)","Fiyat (isteğe bağlı)")}</label><input id="rpr" type="text" inputmode="decimal" placeholder="0.00"></div><div><label>${L("Price per","Fiyat birimi")}</label><select id="rpu"></select></div></div><div id="jrcost"></div></div>
- <button class="act" id="add">${L("Add to project","Projeye ekle")}</button>
+ ${tgtSel()}<button class="act" id="add">${L("Add to project","Projeye ekle")}</button>
+ <div class="card" id="jdoc" style="margin-top:14px"></div>
  <p class="note" id="nt">${L("Estimate only. Confirm against the current TDS revision before quoting. Waste is added on top of the net quantity. Packs, sets and bags are always rounded up.","Yalnızca tahmindir. Teklif vermeden önce güncel TDS revizyonunu kontrol edin. Fire net miktarın üzerine eklenir. Ambalaj, set ve poşet sayıları her zaman yukarı yuvarlanır.")}</p>`;
  $("md").value=u.md;$("p").value=String(DATA[u.pid]?u.pid:0);
  ["w","d","L","f","q","ppct","pman","pcoat"].forEach(i=>$(i).value=u[i]);$("u").value=u.u;$("qu").value=u.qu;$("pmd").value=u.pmd;$("inP").checked=!!u.inP;$("inR").checked=!!u.inR;
@@ -536,11 +580,13 @@ function fillPrimers(keep){const id=DATA[+$("p").value].id,m=PR_MAP[id]||PR_MAP.
 function setUnits(id,opts,val){const el=$(id);const h=opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join("");if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}if(val)el.value=val}
 function syncPrice(keyName,key,pr,pu){ // load remembered price when the product key changes
  if(J.keys[keyName]===key)return;J.keys[keyName]=key;const m=getPrice(key);$(pr).value=m?m.pr:"";if(m&&$(pu))$(pu).value=m.pu}
+function updJDoc(x){const el=$("jdoc");if(!el)return;const cs=docFilter(x.id);
+ el.innerHTML=`<div class="sec">${L("Documents","Dokümanlar")}</div>`+cs.map(c=>docLine(x.id,c,x.n)).join("")+langBtn(docList(x.id).length>cs.length);updBasket()}
 function calcJ(){if(!$("p"))return;
  const T=P().cur,pk=$("k").value;
  const s={pid:+$("p").value,pk:+pk,mode:$("md").value,w:num($("w"))*+$("u").value,d:num($("d"))*+$("u").value,L:num($("L")),f:num($("f")),q:num($("q")),qu:$("qu").value,u:+$("u").value};
  S.ui.j={pid:s.pid,pk:s.pk,md:s.mode,w:$("w").value,d:$("d").value,u:$("u").value,L:$("L").value,f:$("f").value,q:$("q").value,qu:$("qu").value,pmd:$("pmd").value,ppct:$("ppct").value,pman:$("pman").value,pcoat:$("pcoat").value,prm:$("prm").value,inP:$("inP").checked,inR:$("inR").checked};save();
- const un=s.u===10?"cm":"mm",u=s.u,x=DATA[s.pid],qm=s.mode==="q";
+ const un=s.u===10?"cm":"mm",u=s.u,x=DATA[s.pid],qm=s.mode==="q";updJDoc(x);
  $("qb").hidden=!qm;$("lb").hidden=qm;$("jpc").hidden=qm;$("jrc").hidden=qm;
  const pmv=$("pmd").value;$("bpct").hidden=pmv!=="pct";$("bman").hidden=pmv!=="man";$("btds").hidden=pmv!=="tds";
  const KG=[["kg",T+"/kg"],["L",T+"/L"]];setUnits("pu",unitOpts(x.pk[s.pk],T));setUnits("ppu",KG);setUnits("rpu",[["m",T+"/m"],["bag",T+"/"+L("bag","poşet")]]);
@@ -597,7 +643,7 @@ function addJ(){if(!J.last)return;const{s,r,pc,rod,ab}=J.last,x=r.x,u=s.u,un=u==
  if(!qm&&pc&&$("inP").checked)lines.push({id:uid(),role:"primer",n:pc.pm.n,rev:pc.pm.r,key:pc.pm.id,calc:{kg:pc.kgHi,l:pc.lHi},ord:pc.ord,ab:null,spec:pc.area!=null?`${fmt(pc.area)} m² · ${pc.coats}× · TDS ${pc.cov}`:pc.cov,rng:pc.kgLo===pc.kgHi?`${fq(pc.kgHi)} kg`:`${fq(pc.kgLo)}–${fq(pc.kgHi)} kg`,pr:num($("ppr")),pu:$("ppu").value});
  if(!qm&&rod&&!rod.none&&$("inR").checked)lines.push({id:uid(),role:"rod",n:"StenBacker Ø"+rod.dia+" mm",rev:RODREV,key:"rod-"+rod.dia,calc:{kg:null,l:null},ord:null,ab:null,m:rod.m,bags:rod.bags,bagM:rod.bagM,spec:`Ø${rod.dia} mm · ${fmt(rod.m,0)} m`,pr:num($("rpr")),pu:$("rpu").value});
  const sub=qm?`${fmt(s.q)} ${s.qu}`:`${fmt(s.w/u)} × ${fmt(r.d/u)} ${un} · ${fmt(s.L)} m · +${fmt(s.f)}% ${L("waste","fire")}`;
- P().entries.push(mkEnt("joint",x.n,sub,lines));P().ts=Date.now();save();drawTabs();toast(L("Added to project","Projeye eklendi"))}
+ commitEnt(mkEnt("joint",x.n,sub,lines),{t:"j",ui:clone(S.ui.j)})}
 
 /* ================= floor systems ================= */
 const ROLE_TR={"Primer":"Astar","Primer (2 coats)":"Astar (2 kat)","Primer filler (recommended)":"Astar dolgusu (önerilen)","Sand broadcast":"Kum serpme","Intermediate coat":"Ara kat","Intermediate filler":"Ara kat dolgusu","Topcoat":"Üst kat","Topcoat (textured)":"Üst kat (dokulu)","Filled coat":"Dolgulu kat","Filled coat aggregate":"Dolgulu kat agregası","Scratch coat":"Sıyırma katı","Saturation coat":"Doyurma katı","Protective coat":"Koruyucu kat","Protective coat (optional)":"Koruyucu kat (isteğe bağlı)","Terrazzo binder":"Terrazzo bağlayıcı","Terrazzo aggregate":"Terrazzo agregası","Coating 1st coat":"Kaplama 1. kat","Coating 2nd coat (topcoat)":"Kaplama 2. kat (üst kat)","Membrane 1st coat":"Membran 1. kat","Membrane 2nd coat":"Membran 2. kat","Main coat":"Ana kat","Waterproofing membrane":"Su yalıtım membranı","Antistatic primer":"Antistatik astar","Grounding tape":"Topraklama bandı","Antistatic topcoat":"Antistatik üst kat","Insulating coating":"Yalıtkan kaplama","1st intermediate coat":"1. ara kat","1st intermediate filler":"1. ara kat dolgusu","2nd intermediate coat":"2. ara kat","2nd intermediate filler":"2. ara kat dolgusu"};
@@ -611,7 +657,7 @@ function buildS(){const u=S.ui.s||{};
   <p class="note" id="sdesc" style="margin:6px 0 0"></p>
   <div class="row"><div><label>${L("Area (m²)","Alan (m²)")}</label><input id="sa" type="text" inputmode="decimal"></div><div><label>${L("Waste (%)","Fire (%)")}</label><input id="sw" type="text" inputmode="decimal"></div></div></div>
  <div class="card" id="sl"></div><div class="card" id="sm"></div><div class="card" id="st"></div>
- <button class="act" id="sadd">${L("Add to project","Projeye ekle")}</button>
+ ${tgtSel()}<button class="act" id="sadd">${L("Add to project","Projeye ekle")}</button>
  <p class="note">${L("Quantities per layer come from the Stenkim guide specification (SR-…) for each system. Packs are rounded up per product, using the first pack size in the TDS. Confirm against the current specification before quoting.","Katman miktarları, her sistemin Stenkim şartnamesinden (SR-…) alınmıştır. Ambalaj sayısı ürün bazında yukarı yuvarlanır, TDS’teki ilk ambalaj boyutu kullanılır. Teklif öncesi güncel şartnameyi kontrol edin.")}</p>
  <div class="card" id="sdoc"></div>`;
  $("ss").value=String(SYS[u.ss]?u.ss:0);$("sa").value=u.sa!=null?u.sa:"100";$("sw").value=u.sw!=null?u.sw:"5";
@@ -647,8 +693,8 @@ function calcS(){if(!$("ss"))return;const s=SYS[+$("ss").value||0];if(!s)return;
   <div class="cost" data-sc="${esc(key)}"></div></div>`});
  $("sm").innerHTML=`<div class="sec">${L("Materials","Malzeme listesi")}</div>`+(m||`<div class="note">${L("Enter the area","Alanı girin")}</div>`)+(s.L.some(l=>l.min)?`<div class="note">${L("Sand: broadcast to refusal, the minimum is calculated. Actual use is usually higher.","Kum: doygunluğa kadar serpilir, en az miktar hesaplanır. Gerçek kullanım genellikle daha yüksektir.")}</div>`:"");
  $("sadd").disabled=!SM.length;
- const dl=docList(s.id);
- $("sdoc").innerHTML=`<div class="sec">${L("Documents","Dokümanlar")}</div>`+dl.map(c=>{const u=docUrl(s.id,c),t=docLabel(s.id,c,s.n);return `<div class="doc"><div class="dn">${esc(docLabel(s.id,c))}</div><a href="${u}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;border:1px solid var(--ac);border-radius:3px;padding:4px 10px;color:var(--act);font-weight:600;font-size:14px">${L("Open","Aç")}</a><button class="sm" data-bk="${esc(u)}" data-t="${esc(t)}"></button></div>`}).join("");
+ const dl=docFilter(s.id);
+ $("sdoc").innerHTML=`<div class="sec">${L("Documents","Dokümanlar")}</div>`+`<div>${dl.map(c=>docLine(s.id,c,s.n)).join("")}</div>`+(dl.length>1?grpBtn(L("system documents","sistem dokümanları")):"")+langBtn(docList(s.id).length>dl.length)+(()=>{const seen={},rows=[];s.L.forEach(l=>{if(l.id&&!seen[l.id]&&CBY[l.id]){seen[l.id]=1;docFilter(l.id).filter(c=>c[0]==="T"||c==="D").forEach(c=>rows.push(docLine(l.id,c,CBY[l.id].n,true)))}});return rows.length?`<div class="ph2">${L("Documents of the products in this system","Bu sistemdeki ürünlerin dokümanları")}</div><div>${rows.join("")}</div>`+grpBtn(L("product documents","ürün dokümanları")):""})();
  updBasket();updSysCost()}
 function sysLine(it,pr,pu){return{role:"mat",pr,pu,calc:{kg:it.kg,l:it.lt},ord:it.ord}}
 function updSysCost(){let tot=0,miss=0;const A=num($("sa"));
@@ -660,7 +706,7 @@ function updSysCost(){let tot=0,miss=0;const A=num($("sa"));
 function addS(){if(!SM.length)return;const s=SYS[+$("ss").value||0],A=num($("sa")),w=num($("sw"));
  const lines=SM.map(it=>{const pr=num(document.querySelector(`[data-spr="${CSS.escape(it.key)}"]`)),pu=document.querySelector(`[data-spu="${CSS.escape(it.key)}"]`).value;
   return{id:uid(),role:"mat",n:it.p,rev:it.rev,key:it.key,calc:{kg:it.kg,l:it.lt},ord:it.ord,ab:it.ab||null,spec:`${it.min?L("min ","en az "):""}${fmt(it.g,0)} g/m² × ${fmt(A)} m²`,pr,pu}});
- P().entries.push(mkEnt("system",s.n+" · "+(S.lg==="TR"?s.ttr:s.t),`${fmt(A)} m² · +${fmt(w)}% ${L("waste","fire")}`,lines));P().ts=Date.now();save();drawTabs();toast(L("System added to project","Sistem projeye eklendi"))}
+ commitEnt(mkEnt("system",s.n+" · "+(S.lg==="TR"?s.ttr:s.t),`${fmt(A)} m² · +${fmt(w)}% ${L("waste","fire")}`,lines),{t:"s",ui:clone(S.ui.s)})}
 
 /* ================= Q&A ================= */
 const STB={t:["TDS-based","TDS esaslı"],s:["Third-party study","Üçüncü taraf çalışma"],p:["Pending team approval","Ekip onayı bekliyor"],n:["Sales note","Satış notu"]};
@@ -696,42 +742,60 @@ function lineInfo(l,lg){const tr=lg==="TR",f=(n,k=1)=>Number(n).toLocaleString(t
  else if(l.pack)a.push(`${l.packs} × ${l.pack}`);
  if(l.ab)a.push(`A ${q(l.ab.a)} kg + B ${q(l.ab.b)} kg`);
  return a.filter(Boolean)}
+function incoOpts(){const g=(t,m)=>`<optgroup label="${t}">${INCO.filter(x=>x[3]===m).map(x=>`<option value="${x[0]}">${x[0]} · ${esc(S.lg==="TR"?x[2]:x[1])}</option>`).join("")}</optgroup>`;
+ return `<option value="">${L("Not set","Seçilmedi")}</option>${g(L("Any mode of transport","Her taşıma şekli"),0)}${g(L("Sea and inland waterway only","Sadece deniz ve iç su yolu"),1)}<option value="_other">${L("Other (type it)","Diğer (yazın)")}</option>`}
+function pdSum(){const p=P();return [p.name,p.cur,incoStr(p)].filter(Boolean).join(" · ")}
 function renderP(){const pr=P();
  $("v-p").innerHTML=`<div class="card"><div class="sec">${L("Project","Proje")}</div>
-  <label>${L("Project","Proje")}</label><select id="ps"></select>
-  <label>${L("Project name","Proje adı")}</label><input id="pn" type="text">
-  <div class="row"><div><label>${L("Currency","Para birimi")}</label><select id="cu"></select></div><div><label>${L("Incoterm / terms","Incoterm / şartlar")}</label><input id="in" type="text" placeholder="EXW / FOB / CIF / DAP"></div></div>
-  <label>${L("Notes","Notlar")}</label><textarea id="no"></textarea>
-  <button class="sec2" id="np">${L("New project","Yeni proje")}</button></div>
+  <label>${L("Active project","Aktif proje")}</label><div class="row pstrip"><div><select id="ps"></select></div><div><button class="sec2" id="np" style="margin:0">+ ${L("New project","Yeni proje")}</button></div></div>
+  <details class="ed" id="pdet"><summary id="pdsum"></summary>
+   <label>${L("Project name","Proje adı")}</label><input id="pn" type="text">
+   <label>${L("Currency","Para birimi")}</label><select id="cu"></select>
+   <label>${L("Incoterm","Incoterm")}</label><select id="in">${incoOpts()}</select>
+   <input id="ic" type="text" placeholder="${L("Terms, e.g. 30% advance","Şartlar, örn. %30 peşin")}" hidden style="margin-top:8px">
+   <label>${L("Place / port","Yer / liman")}</label><input id="ip" type="text" placeholder="${L("e.g. Mersin, Baghdad","örn. Mersin, Bağdat")}">
+   <div class="note" id="inn"></div>
+   <label>${L("Notes","Notlar")}</label><textarea id="no"></textarea>
+   <button class="sec2" id="dp" style="color:var(--er);border-color:var(--er)">${L("Delete this project","Bu projeyi sil")}</button></details></div>
  <div id="pe"></div>
+ <div class="card" id="pf"><div class="sec">${L("Freight and insurance (optional)","Navlun ve sigorta (isteğe bağlı)")}</div>
+  <div class="row"><div><label>${L("Freight","Navlun")}</label><input id="pfr" type="text" inputmode="decimal" placeholder="0.00"></div><div><label>${L("Insurance","Sigorta")}</label><input id="pin" type="text" inputmode="decimal" placeholder="0.00"></div></div>
+  <div class="note" id="pfn"></div></div>
  <div class="card" id="pt"></div>
  <div class="card"><div class="sec">${L("Send summary","Özeti gönder")}</div>
   <div class="row"><div><label>${L("Summary language","Özet dili")}</label><select id="sml"><option value="EN">English</option><option value="TR">Türkçe</option></select></div><div style="align-self:end"><label class="ck"><input type="checkbox" id="smp" checked><span>${L("Include prices","Fiyatları ekle")}</span></label></div></div>
-  <button class="act" id="shr">${L("Share summary","Özeti paylaş")}</button><button class="sec2" id="cp">${L("Copy summary","Özeti kopyala")}</button></div>
- <button class="sec2" id="dp" style="color:var(--er);border-color:var(--er)">${L("Delete this project","Bu projeyi sil")}</button>`;
+  <button class="act" id="shr">${L("Share summary","Özeti paylaş")}</button><button class="sec2" id="cp">${L("Copy summary","Özeti kopyala")}</button></div>`;
  $("ps").innerHTML=psOpts();
- $("pn").value=pr.name;{const cs=["EUR","USD"];if(!cs.includes(pr.cur))cs.push(pr.cur);$("cu").innerHTML=cs.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");$("cu").value=pr.cur}$("in").value=pr.inco;$("no").value=pr.notes;$("sml").value=S.lg;
+ const isStd=INCO.some(x=>x[0]===pr.inco);
+ $("pn").value=pr.name;{const cs=["EUR","USD"];if(!cs.includes(pr.cur))cs.push(pr.cur);$("cu").innerHTML=cs.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");$("cu").value=pr.cur}
+ $("in").value=pr.inco?(isStd?pr.inco:"_other"):"";$("ic").hidden=$("in").value!=="_other";$("ic").value=isStd?"":pr.inco;$("ip").value=pr.incoPl||"";$("no").value=pr.notes;$("sml").value=S.lg;
+ $("pfr").value=pr.fr>0?pr.fr:"";$("pin").value=pr.ins>0?pr.ins:"";
+ const upd=()=>{$("pdsum").textContent=L("Project details","Proje detayları")+": "+pdSum();const x=INCO.find(y=>y[0]===P().inco);$("inn").textContent=x?x[0]+" – "+(S.lg==="TR"?x[2]:x[1])+(x[3]?L(" (sea and inland waterway)"," (deniz ve iç su yolu)"):""):""};upd();
  renderEntries();
  $("ps").onchange=e=>{S.cur=e.target.value;save();renderP();drawTabs()};
- $("pn").oninput=e=>{P().name=e.target.value||L("Project","Proje");P().ts=Date.now();save()};
+ $("pn").oninput=e=>{P().name=e.target.value||L("Project","Proje");P().ts=Date.now();save();upd()};
  $("pn").onchange=()=>{$("ps").innerHTML=psOpts()};
- $("cu").onchange=e=>{P().cur=e.target.value||"EUR";save();renderEntries();buildJ();buildS()};
- $("in").oninput=e=>{P().inco=e.target.value;save()};
+ $("cu").onchange=e=>{P().cur=e.target.value||"EUR";save();renderEntries();buildJ();buildS();upd();document.querySelectorAll(".cursel").forEach(s=>{s.value=P().cur})};
+ $("in").onchange=e=>{const v=e.target.value;$("ic").hidden=v!=="_other";P().inco=v==="_other"?($("ic").value.trim()):v;save();upd()};
+ $("ic").oninput=e=>{P().inco=e.target.value.trim();save();upd()};
+ $("ip").oninput=e=>{P().incoPl=e.target.value.trim();save();upd()};
+ $("pfr").oninput=e=>{P().fr=num(e.target);save();updTotalsP()};
+ $("pin").oninput=e=>{P().ins=num(e.target);save();updTotalsP()};
  $("no").oninput=e=>{P().notes=e.target.value;save()};
- $("np").onclick=()=>{newProject();renderP();drawTabs()};
+ $("np").onclick=()=>{newProject();renderP();drawTabs();$("pdet").open=true};
  $("dp").onclick=()=>{if(!confirm(L("Delete this project?","Bu proje silinsin mi?")))return;delete S.projects[S.cur];S.cur=null;const k=Object.keys(S.projects);if(k.length)S.cur=k[0];else newProject(false);save();renderP();drawTabs()};
  $("cp").onclick=async()=>toast(await copy(sumText($("sml").value,$("smp").checked))?L("Copied","Kopyalandı"):"✗");
  $("shr").onclick=async()=>{const t=sumText($("sml").value,$("smp").checked);if(navigator.share){try{await navigator.share({title:P().name,text:t});return}catch(e){if(e&&e.name==="AbortError")return}}toast(await copy(t)?L("Copied","Kopyalandı"):"✗")};
  $("pe").addEventListener("input",e=>{const id=e.target.dataset.lp||e.target.dataset.lu;if(!id)return;const l=findLine(id);if(!l)return;
   if(e.target.dataset.lp)l.pr=num(e.target);else l.pu=e.target.value;if(l.key)setPrice(l.key,l.pr,l.pu);save();updTotalsP()});
- $("pe").addEventListener("click",e=>{const de=e.target.dataset.de,dl=e.target.dataset.dl;
+ $("pe").addEventListener("click",e=>{const de=e.target.dataset.de,dl=e.target.dataset.dl;if(e.target.dataset.ee){editEnt(e.target.dataset.ee);return}
   if(de){P().entries=P().entries.filter(x=>x.id!==de);save();renderP();drawTabs()}
   if(dl){P().entries.forEach(en=>{en.lines=en.lines.filter(x=>x.id!==dl)});P().entries=P().entries.filter(en=>en.lines.length);save();renderP();drawTabs()}})}
 const psOpts=()=>Object.values(S.projects).sort((a,b)=>b.ts-a.ts).map(p=>`<option value="${p.id}" ${p.id===S.cur?"selected":""}>${esc(p.name)}</option>`).join("");
 function findLine(id){for(const e of P().entries){const l=e.lines.find(x=>x.id===id);if(l)return l}return null}
 function renderEntries(){const pr=P(),cur=pr.cur;
- if(!pr.entries.length){$("pe").innerHTML=`<div class="card"><div class="note" style="margin:0">${L("No items yet. Calculate in Joints, Floors or a catalog product and press “Add to project”.","Henüz kalem yok. Derz, Zemin veya bir katalog ürününde hesaplayıp “Projeye ekle”ye basın.")}</div></div>`;$("pt").innerHTML="";return}
- $("pe").innerHTML=pr.entries.map((e,i)=>`<div class="ent"><div class="eh"><div class="et"><span class="badge">${(i+1)}. ${L(...KINDN[e.kind]).toUpperCase()}</span><button class="del" data-de="${e.id}">${L("Remove","Kaldır")}</button></div><h3 style="margin-top:6px">${esc(e.title)}</h3><div class="sp">${esc(e.sub||"")}</div></div>
+ if(!pr.entries.length){$("pe").innerHTML=`<div class="card"><div class="note" style="margin:0">${L("No items yet. Calculate in Joints, Floors or a catalog product and press “Add to project”.","Henüz kalem yok. Derz, Zemin veya bir katalog ürününde hesaplayıp “Projeye ekle”ye basın.")}</div></div>`;$("pt").innerHTML=pr.fr>0||pr.ins>0?totHtml(pr,0,0):"";return}
+ $("pe").innerHTML=pr.entries.map((e,i)=>`<div class="ent"><div class="eh"><div class="et"><span class="badge">${(i+1)}. ${L(...KINDN[e.kind]).toUpperCase()}</span><span>${e.src?`<button class="del edb" data-ee="${e.id}">${L("Edit","Düzenle")}</button>`:""}<button class="del" data-de="${e.id}">${L("Remove","Kaldır")}</button></span></div><h3 style="margin-top:6px">${esc(e.title)}</h3><div class="sp">${esc(e.sub||"")}</div></div>
   ${e.lines.map(l=>{const info=lineInfo(l,S.lg),rod=l.role==="rod",legacy=l.pu==="pk"||l.pu==="m";
    return `<div class="ln"><div style="display:flex;justify-content:space-between;gap:8px"><span class="rl">${ROLEN(l,e.kind)}</span><button class="del" style="padding:0;min-height:0;font-size:13px" data-dl="${l.id}">${L("Remove","Kaldır")}</button></div>
    <div><b>${esc(l.n)}</b>${l.rev?` <span class="sp">TDS ${esc(rv(l.rev))}</span>`:""}</div>${info.map(t=>`<div class="sp">${esc(t)}</div>`).join("")}${l.spec&&!rod?`<div class="sp">${esc(l.spec)}</div>`:""}
@@ -739,27 +803,29 @@ function renderEntries(){const pr=P(),cur=pr.cur;
    <div class="cost" id="c-${l.id}"></div></div>`}).join("")}
   <div class="es"><span>${L("Subtotal","Ara toplam")}</span><span id="es-${e.id}"></span></div></div>`).join("");
  updTotalsP()}
+function totHtml(pr,tot,miss){const fr=pr.fr||0,ins=pr.ins||0,all=tot+fr+ins,c=esc(pr.cur);
+ return (fr>0||ins>0?`<div class="es"><span>${L("Materials","Malzemeler")}</span><span>${money(tot)} ${c}</span></div>${fr>0?`<div class="es"><span>${L("Freight","Navlun")}</span><span>${money(fr)} ${c}</span></div>`:""}${ins>0?`<div class="es"><span>${L("Insurance","Sigorta")}</span><span>${money(ins)} ${c}</span></div>`:""}`:"")+`<div class="tot"><span>${L("Total","Toplam")}</span><span>${money(all)} ${c}</span></div>${miss?`<div class="note wn">${miss} ${L("line(s) without a price are not included","kalemin fiyatı yok, toplama dahil değil")}</div>`:""}<div class="note">${L("Prices are applied to the rounded-up order quantity.","Fiyatlar yukarı yuvarlanmış sipariş miktarına uygulanır.")}</div>`}
 function updTotalsP(){const pr=P();let tot=0,miss=0;
  pr.entries.forEach(e=>{let t=0;e.lines.forEach(l=>{const c=costOf(l),el=$("c-"+l.id);if(c==null){miss++;if(el)el.textContent=""}else{t+=c;tot+=c;if(el)el.textContent=money(c)+" "+pr.cur}});const el=$("es-"+e.id);if(el)el.textContent=t>0?money(t)+" "+pr.cur:"–"});
- $("pt").innerHTML=pr.entries.length?`<div class="tot"><span>${L("Total","Toplam")}</span><span>${money(tot)} ${esc(pr.cur)}</span></div>${miss?`<div class="note wn">${miss} ${L("line(s) without a price are not included","kalemin fiyatı yok, toplama dahil değil")}</div>`:""}<div class="note">${L("Prices are applied to the rounded-up order quantity.","Fiyatlar yukarı yuvarlanmış sipariş miktarına uygulanır.")}</div>`:""}
+ $("pt").innerHTML=pr.entries.length||pr.fr>0||pr.ins>0?totHtml(pr,tot,miss):""}
 function sumText(lg,withPrice){const tr=lg==="TR",pr=P(),cur=pr.cur,f=(n,k=1)=>Number(n).toLocaleString(tr?"tr-TR":"en-US",{maximumFractionDigits:k}),m=n=>Number(n).toLocaleString(tr?"tr-TR":"en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
- let o=`${pr.name}${pr.inco?" · "+pr.inco:""}\n${new Date().toISOString().slice(0,10)}\n`,tot=0;
+ let o=`${pr.name}${incoStr(pr)?" · "+incoStr(pr):""}\n${new Date().toISOString().slice(0,10)}\n`,tot=0;
  pr.entries.forEach((e,i)=>{let et=0;o+=`\n${i+1}. ${KINDN[e.kind][tr?1:0]}: ${e.title}${e.sub?" ("+e.sub+")":""}\n`;
   e.lines.forEach(l=>{const rl=l.role==="primer"?(tr?"Astar":"Primer"):l.role==="rod"?"Backer rod":l.role==="mat"?(tr?"Malzeme":"Material"):e.kind==="item"?(tr?"Ürün":"Product"):(tr?"Derz dolgu":"Sealant");
    o+=`   ${rl}: ${l.n}${l.rev?` (TDS ${rv(l.rev)})`:""}\n`;lineInfo(l,lg).forEach(t=>{o+=`     ${t}\n`});
    const c=costOf(l);if(withPrice&&c!=null){et+=c;tot+=c;const un=l.role==="rod"?(l.pu==="bag"?(tr?"poşet":"bag"):"m"):l.pu==="pk"?(tr?"ambalaj":"pack"):l.pu==="pc"?(tr?"adet":"pcs"):l.pu;o+=`     ${f(l.pr,2)} ${cur}/${un} = ${m(c)} ${cur}\n`}});
   if(withPrice&&et>0)o+=`   ${tr?"Ara toplam":"Subtotal"}: ${m(et)} ${cur}\n`});
- if(withPrice&&tot>0)o+=`\n${tr?"Toplam":"Total"}: ${m(tot)} ${cur}\n`;
+ if(withPrice&&(tot>0||pr.fr>0||pr.ins>0)){const fr=pr.fr||0,ins=pr.ins||0;if(fr>0||ins>0){o+=`\n${tr?"Malzemeler":"Materials"}: ${m(tot)} ${cur}\n`;if(fr>0)o+=`${tr?"Navlun":"Freight"}: ${m(fr)} ${cur}\n`;if(ins>0)o+=`${tr?"Sigorta":"Insurance"}: ${m(ins)} ${cur}\n`}o+=`\n${tr?"Toplam":"Total"}: ${m(tot+fr+ins)} ${cur}\n`}
  if(pr.notes)o+=`\n${tr?"Notlar":"Notes"}: ${pr.notes}\n`;
  return o.trim()}
 
 /* ================= documents and sending ================= */
 let MSG={dirty:false};
-function renderDocs(){const items=[...CATALOGS.map(c=>({t:c.t[S.lg==="TR"?1:0],l:c.l,u:BASE+c.u})),...S.links.map(c=>({t:c.t,l:"",u:c.u,own:1}))];
+function renderDocs(){const items=[...CATALOGS.filter(c=>S.ui.allDocs||c.l===(S.lg==="TR"?"TR":"EN")).map(c=>({t:c.t[S.lg==="TR"?1:0],l:c.l,u:BASE+c.u})),...S.links.map(c=>({t:c.t,l:"",u:c.u,own:1}))];
  $("kv").innerHTML=`<button class="sm" id="kb" style="margin-bottom:10px">← ${L("Back","Geri")}</button><h2>${L("Catalogs and documents","Kataloglar ve dokümanlar")}</h2>
  <p class="sub">${L("Links go to the live website, so the customer always gets the current file. For a product’s TDS, open the product and press Add.","Bağlantılar canlı web sitesine gider, müşteri her zaman güncel dosyayı görür. Bir ürünün TDS’i için ürünü açıp Ekle’ye basın.")}</p>
- <div class="card"><div class="sec">${L("Catalogs","Kataloglar")}</div>${items.map(c=>`<div class="doc"><div class="dn">${esc(c.t)}${c.l?` <span class="badge">${c.l}</span>`:""}</div><a href="${esc(c.u)}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;border:1px solid var(--ac);border-radius:3px;padding:4px 10px;color:var(--act);font-weight:600;font-size:14px">${L("Open","Aç")}</a><button class="sm" data-bk="${esc(c.u)}" data-t="${esc(c.t+(c.l?" ("+c.l+")":""))}"></button></div>`).join("")}
-  <div class="note">${L("Catalog languages follow the live website. You can add your own link below.","Katalog dilleri canlı web sitesini izler. Aşağıdan kendi bağlantınızı ekleyebilirsiniz.")}</div>
+ <div class="card"><div class="sec">${L("Catalogs","Kataloglar")}</div>${items.map(c=>`<div class="doc"><div class="dn">${esc(c.t)}${c.l?` <span class="badge">${c.l}</span>`:""}</div><a href="${esc(c.u)}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;border:1px solid var(--ac);border-radius:3px;padding:4px 10px;color:var(--act);font-weight:600;font-size:14px">${L("Open","Aç")}</a><button class="sm" data-bk="${esc(c.u)}" data-t="${esc(c.t+(c.l?" ("+c.l+")":""))}"></button></div>`).join("")}${langBtn(CATALOGS.some(c=>c.l!==(S.lg==="TR"?"TR":"EN")))}
+  <div class="note">${L("Catalogs shown in the app language. Add your own link below.","Kataloglar uygulama dilinde gösterilir. Aşağıdan kendi bağlantınızı ekleyebilirsiniz.")}</div>
   <label>${L("Add your own link: title","Kendi bağlantınızı ekleyin: başlık")}</label><input id="lt" type="text"><label>${L("Address (https://…)","Adres (https://…)")}</label><input id="lu" type="text" inputmode="url" autocapitalize="off"><button class="sec2" id="la">${L("Add link","Bağlantı ekle")}</button></div>
  <div class="card" id="bsk"></div>`;
  $("kb").onclick=()=>{kview={m:"home"};renderK()};
@@ -806,7 +872,7 @@ function composeMsg(){const tr=$("mlg").value==="TR",n=$("rn").value.trim(),c=S.
 
 /* ================= more ================= */
 function vcard(){const c=S.card;if(!(c.first||c.last)||!(c.phone||c.email))return"";
- const e=v=>String(v||"").replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g," ");
+ const e=v=>String(v||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g," ");
  return["BEGIN:VCARD","VERSION:3.0",`N:${e(c.last)};${e(c.first)};;;`,`FN:${e([c.first,c.last].filter(Boolean).join(" "))}`,c.company?`ORG:${e(c.company)}`:"",c.title?`TITLE:${e(c.title)}`:"",c.phone?`TEL;TYPE=WORK,VOICE:${e(c.phone)}`:"",c.email?`EMAIL;TYPE=WORK:${e(c.email)}`:"",c.site?`URL:${e(c.site)}`:"",c.addr?`ADR;TYPE=WORK:;;${e(c.addr)};;;;`:"","END:VCARD"].filter(Boolean).join("\r\n")}
 function drawQR(){const v=vcard(),el=$("qr");if(!el)return;
  if(!v){el.innerHTML=`<div class="note">${L("Enter your name and a phone number or e-mail to create the QR code.","QR kodu oluşturmak için adınızı ve bir telefon ya da e-posta girin.")}</div>`;return}
@@ -815,11 +881,13 @@ function backupText(){return JSON.stringify(S)}
 function markBackup(){S.lastBackup=Date.now();save();updBanner();renderM()}
 function renderM(){const c=S.card,lb=S.lastBackup,days=lb?Math.floor((Date.now()-lb)/864e5):null;
  $("v-m").innerHTML=`<div class="card"><div class="sec">${L("My contact card (QR)","Kartvizitim (QR)")}</div>
+  <div class="big"><span>${esc([c.first,c.last].filter(Boolean).join(" "))}<small class="note" style="display:block;margin:0">${esc(c.title||"")}</small></span></div><div class="note" style="margin-top:0">${esc(c.phone||"")}<br>${esc(c.email||"")}<br>${esc((c.site||"").replace(/^https?:\/\//,""))}</div><div id="qr"></div>
+  <details class="ed"><summary>${L("Edit card details","Kart bilgilerini düzenle")}</summary>
   <div class="row"><div><label>${L("First name","Ad")}</label><input data-cf="first" type="text" autocomplete="off"></div><div><label>${L("Last name","Soyad")}</label><input data-cf="last" type="text" autocomplete="off"></div></div>
   <label>${L("Title","Unvan")}</label><input data-cf="title" type="text"><label>${L("Company","Şirket")}</label><input data-cf="company" type="text">
   <div class="row"><div><label>${L("Phone","Telefon")}</label><input data-cf="phone" type="text" inputmode="tel"></div><div><label>E-mail</label><input data-cf="email" type="text" inputmode="email" autocapitalize="off"></div></div>
   <label>${L("Website","Web sitesi")}</label><input data-cf="site" type="text" inputmode="url" autocapitalize="off"><label>${L("Address","Adres")}</label><input data-cf="addr" type="text">
-  <div class="note">${L("Stored only on this phone. It is also used for the signature of document messages.","Yalnızca bu telefonda saklanır. Doküman mesajlarının imzasında da kullanılır.")}</div><div id="qr"></div></div>
+  <div class="note">${L("Stored only on this phone. It is also used for the signature of document messages.","Yalnızca bu telefonda saklanır. Doküman mesajlarının imzasında da kullanılır.")}</div></details></div>
  <div class="card"><div class="sec">${L("Catalogs and documents","Kataloglar ve dokümanlar")}</div><button class="sec2" id="m-docs" style="margin-top:0">${L("Open catalogs and send links","Katalogları aç ve bağlantı gönder")}</button></div>
  <div class="card" id="m-bk"><div class="sec">${L("Backup","Yedek")}</div>
   <p class="note" style="margin-top:0">${L("Your projects, prices and contacts are stored only on this phone. If the phone is reset or the app is deleted they are lost.","Projeleriniz, fiyatlarınız ve kişileriniz yalnızca bu telefonda saklanır. Telefon sıfırlanırsa ya da uygulama silinirse kaybolur.")}</p>
