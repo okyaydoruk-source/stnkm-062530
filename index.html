@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0079c1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="StenGuide">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>StenGuide</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--tx:#14202b;--mu:#5d6b78;--ac:#0079c1;--ok:#157a3b;--wn:#a45a00;--bd:#d9e0e7;--er:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1419;--card:#18212a;--tx:#e8eef3;--mu:#93a1ae;--ac:#4aa8e0;--ok:#4cc37a;--wn:#e0a04a;--bd:#2a3642;--er:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;padding:calc(10px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));max-width:600px;margin-inline:auto;-webkit-text-size-adjust:100%}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+h1{font-size:20px;margin:0}.sub{color:var(--mu);font-size:13px;margin:0 0 10px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{padding:11px 4px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:15px}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}.card>label:first-child{margin-top:0}
+select,input,textarea{width:100%;font-size:17px;padding:11px;border-radius:9px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-family:inherit}
+textarea{min-height:70px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--bd)}
+.big:last-child{border:0}.big b{font-size:20px;text-align:right}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid}
+.ok{color:var(--ok)}.wn{color:var(--wn)}.er{color:var(--er)}
+.note{font-size:12.5px;color:var(--mu);margin-top:8px}
+.lang{width:auto;padding:5px 10px;font-size:14px}
+button.act{width:100%;padding:13px;border-radius:10px;border:0;background:var(--ac);color:#fff;font-size:16px;font-weight:600;margin-top:8px}
+button.act:disabled{opacity:.45}
+button.sec{width:100%;padding:12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:15px;margin-top:8px}
+button.del{border:0;background:none;color:var(--er);font-size:14px;padding:6px}
+.line{border-top:1px solid var(--bd);padding:10px 0}.line:first-child{border:0}
+.line h3{font-size:16px;margin:0 0 2px}.line .sp{font-size:13px;color:var(--mu)}
+.cost{font-weight:700;text-align:right;margin-top:6px}
+.pr{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-top:6px}
+.pr input,.pr select{padding:9px;font-size:16px}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:700;padding-top:10px;border-top:2px solid var(--bd)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>StenGuide</h1><select class="lang" id="lg" aria-label="Language"><option>EN</option><option>TR</option></select></header>
+<p class="sub" id="sub"></p>
+<div class="tabs"><button id="tb-c" class="on"></button><button id="tb-p"></button><button id="tb-m"></button></div>
+
+<section id="v-c">
+ <div class="card">
+  <label id="l8"></label>
+  <select id="md"><option value="j"></option><option value="q"></option></select>
+  <label id="l1"></label><select id="p"></select>
+  <label id="l6"></label><select id="k"></select>
+  <div id="qb" class="row" hidden>
+   <div><label id="l9"></label><input id="q" type="text" inputmode="decimal" value="1000"></div>
+   <div><label id="l10"></label><select id="qu"><option value="kg">kg</option><option value="L">L</option></select></div>
+  </div>
+  <div class="row">
+   <div><label id="l2"></label><input id="w" type="text" inputmode="decimal" value="20"></div>
+   <div><label id="l5"></label><input id="d" type="text" inputmode="decimal"></div>
+  </div>
+  <div class="row">
+   <div><label id="l7"></label><select id="u"><option value="1">mm</option><option value="10">cm</option></select></div>
+   <div id="lb"><label id="l3"></label><input id="L" type="text" inputmode="decimal" value="500"></div>
+  </div>
+  <label id="l4"></label><input id="f" type="text" inputmode="decimal" value="5">
+ </div>
+ <div class="card">
+  <div class="row">
+   <div><label id="lp"></label><input id="pr" type="text" inputmode="decimal"></div>
+   <div><label id="lpu"></label><select id="pu"><option value="kg">kg</option><option value="L">L</option><option value="pk"></option></select></div>
+  </div>
+ </div>
+ <div class="card" id="out"></div>
+ <button class="act" id="add"></button>
+ <p class="note" id="nt"></p>
+</section>
+
+<section id="v-p" hidden>
+ <div class="card">
+  <label id="lps"></label><select id="ps"></select>
+  <label id="lpn"></label><input id="pn" type="text">
+  <div class="row">
+   <div><label id="lcu"></label><input id="cu" type="text" maxlength="6" autocapitalize="characters"></div>
+   <div><label id="lin"></label><input id="in" type="text" placeholder="EXW / FOB / CIF / DAP"></div>
+  </div>
+  <label id="lno"></label><textarea id="no"></textarea>
+  <button class="sec" id="np"></button>
+ </div>
+ <div class="card"><div id="lines"></div><div id="tot"></div></div>
+ <button class="act" id="cp"></button>
+ <button class="sec" id="dp"></button>
+</section>
+
+<section id="v-m" hidden>
+ <div class="card">
+  <b id="bkt"></b><p class="note" id="bkn"></p>
+  <button class="act" id="ex"></button>
+  <button class="sec" id="dl"></button>
+  <label id="lim"></label><textarea id="imt"></textarea>
+  <input id="imf" type="file" accept=".json,application/json" style="margin-top:8px">
+  <button class="sec" id="im"></button>
+ </div>
+ <div class="card"><b id="abt"></b><p class="note" id="abn"></p><p class="note" id="ver"></p><p class="note er" id="sv"></p></div>
+</section>
+<div class="toast" id="ts"></div>
+
+<script>
+const VER="1.0 · 2026-12-04";
+const DATA=[{"id":"stenseal-2ep-130-cc","n":"StenSeal 2EP 130 CC","r":"E03.12 (20261124)","d":1.33,"pk":[],"tk":null,"tl":null,"w":[],"sd":[],"rod":[],"c":[]},{"id":"stenseal-2ep-130","n":"StenSeal 2EP 130","r":"E03.9 (20261124)","d":1.5,"pk":[{"n":"10 kg","kg":10.0}],"tk":null,"tl":null,"w":[],"sd":[],"rod":[],"c":[]},{"id":"stenseal-2ep-131","n":"StenSeal 2EP 131","r":"E01.7 (20261124)","d":1.5,"pk":[{"n":"10 kg","kg":10.0}],"tk":null,"tl":null,"w":[],"sd":[],"rod":[],"c":[]},{"id":"stenseal-2ep-230","n":"StenSeal 2EP 230","r":"E03.9 (20261124)","d":1.6,"pk":[{"n":"10 kg","kg":10.0}],"tk":null,"tl":null,"w":[],"sd":[],"rod":[],"c":[]},{"id":"stenseal-2ep-231","n":"StenSeal 2EP 231","r":"E03.9 (20261124)","d":1.6,"pk":[{"n":"10 kg","kg":10.0}],"tk":null,"tl":null,"w":[],"sd":[],"rod":[],"c":[]},{"id":"stenseal-2k","n":"StenSeal 2K","r":"E01.11 (20261124)","d":1.57,"pk":[{"n":"12.5 kg","kg":12.5}],"tk":12.5,"tl":null,"w":[8.0,10.0,12.0,14.0,16.0,18.0,20.0,24.0,28.0,32.0,36.0],"sd":[8.0,10.0,12.0,14.0,14.0,14.0,16.0,19.0,20.0,20.0,20.0],"rod":[10.0,12.0,15.0,17.0,20.0,25.0,25.0,30.0,35.0,40.0,50.0],"c":[124.0,79.0,55.0,40.0,35.0,31.0,24.0,17.0,14.0,12.0,11.0]},{"id":"stenseal-2ps-110","n":"StenSeal 2PS 110","r":"E03.13 (20261130)","d":1.7,"pk":[{"n":"12.5 kg","kg":12.5}],"tk":12.5,"tl":null,"w":[8.0,10.0,12.0,14.0,16.0,18.0,20.0,24.0,28.0,32.0,36.0],"sd":[8.0,10.0,12.0,14.0,14.0,14.0,16.0,19.0,20.0,20.0,20.0],"rod":[10.0,12.0,15.0,17.0,20.0,25.0,25.0,30.0,35.0,40.0,50.0],"c":[114.0,73.0,51.0,37.0,32.0,29.0,22.0,16.0,13.0,11.0,10.0]},{"id":"stenseal-2ps-111","n":"StenSeal 2PS 111","r":"E03.12 (20261117)","d":1.7,"pk":[{"n":"10 kg","kg":10.0}],"tk":10.0,"tl":null,"w":[8.0,10.0,12.0,14.0,16.0,18.0,20.0,24.0,28.0,32.0,36.0],"sd":[8.0,10.0,12.0,14.0,14.0,14.0,16.0,19.0,20.0,20.0,20.0],"rod":[10.0,12.0,15.0,17.0,20.0,25.0,25.0,30.0,35.0,40.0,50.0],"c":[91.0,58.0,40.0,30.0,26.0,23.0,18.0,12.0,10.0,9.1,8.1]},{"id":"stenseal-2pt-110","n":"StenSeal 2PT 110","r":"E03.15 (20261124)","d":1.5,"pk":[{"n":"12.5 kg","kg":12.5}],"tk":12.5,"tl":null,"w":[8.0,10.0,12.0,14.0,16.0,18.0,20.0,24.0,28.0,32.0,36.0],"sd":[8.0,10.0,12.0,14.0,14.0,14.0,16.0,19.0,20.0,20.0,20.0],"rod":[10.0,12.0,15.0,17.0,20.0,25.0,25.0,30.0,35.0,40.0,50.0],"c":[130.0,83.0,57.0,42.0,37.0,33.0,26.0,18.0,14.0,13.0,11.0]},{"id":"stenseal-2pt-210-mu","n":"StenSeal 2PT 210 MU","r":"E03.17 (20261124)","d":1.4,"pk":[{"n":"45 kg","kg":45.0}],"tk":45.0,"tl":null,"w":[8.0,10.0,12.0,14.0,16.0,18.0,20.0,24.0,28.0,32.0,36.0],"sd":[8.0,10.0,12.0,14.0,14.0,14.0,16.0,19.0,20.0,20.0,20.0],"rod":[10.0,12.0,15.0,17.0,20.0,25.0,25.0,30.0,35.0,40.0,50.0],"c":[502.0,321.0,223.0,163.0,143.0,127.0,100.0,70.0,57.0,50.0,44.0]},{"id":"stenseal-2pt-210-q","n":"StenSeal 2PT 210 Q","r":"E02.16 (20261201)","d":1.5,"pk":[{"n":"12.5 kg","kg":12.5}],"tk":12.5,"tl":null,"w":[8.0,10.0,12.0,14.0,16.0,18.0,20.0,24.0,28.0,32.0,36.0],"sd":[8.0,10.0,12.0,14.0,14.0,14.0,16.0,19.0,20.0,20.0,20.0],"rod":[10.0,12.0,15.0,17.0,20.0,25.0,25.0,30.0,35.0,40.0,50.0],"c":[130.0,83.0,57.0,42.0,37.0,33.0,26.0,18.0,14.0,13.0,11.0]},{"id":"stenseal-2pt-210","n":"StenSeal 2PT 210","r":"E03.14 (20261124)","d":1.53,"pk":[{"n":"12.5 kg","kg":12.5}],"tk":12.5,"tl":null,"w":[8.0,10.0,12.0,14.0,16.0,18.0,20.0,24.0,28.0,32.0,36.0],"sd":[8.0,10.0,12.0,14.0,14.0,14.0,16.0,19.0,20.0,20.0,20.0],"rod":[10.0,12.0,15.0,17.0,20.0,25.0,25.0,30.0,35.0,40.0,50.0],"c":[127.0,81.0,56.0,41.0,36.0,32.0,25.0,17.0,14.0,12.0,11.0]},{"id":"stenseal-2pt-211","n":"StenSeal 2PT 211","r":"E03.13 (20261130)","d":1.45,"pk":[{"n":"10 kg","kg":10.0}],"tk":10.0,"tl":null,"w":[8.0,10.0,12.0,14.0,16.0,18.0,20.0,24.0,28.0,32.0,36.0],"sd":[8.0,10.0,12.0,14.0,14.0,14.0,16.0,19.0,20.0,20.0,20.0],"rod":[10.0,12.0,15.0,17.0,20.0,25.0,25.0,30.0,35.0,40.0,50.0],"c":[107.0,68.0,47.0,35.0,30.0,27.0,21.0,15.0,12.0,10.0,9.5]},{"id":"stenseal-2pu-210","n":"StenSeal 2PU 210","r":"E03.13 (20261124)","d":1.5,"pk":[{"n":"12.5 kg","kg":12.5}],"tk":12.5,"tl":null,"w":[8.0,10.0,12.0,14.0,16.0,18.0,20.0,24.0,28.0,32.0,36.0],"sd":[8.0,10.0,12.0,14.0,14.0,14.0,16.0,19.0,20.0,20.0,20.0],"rod":[10.0,12.0,15.0,17.0,20.0,25.0,25.0,30.0,35.0,40.0,50.0],"c":[130.0,83.0,57.0,42.0,37.0,33.0,26.0,18.0,14.0,13.0,11.0]},{"id":"stenseal-2pu-211","n":"StenSeal 2PU 211","r":"E03.13 (20261124)","d":1.5,"pk":[{"n":"10 kg","kg":10.0}],"tk":10.0,"tl":null,"w":[8.0,10.0,12.0,14.0,16.0,18.0,20.0,24.0,28.0,32.0,36.0],"sd":[8.0,10.0,12.0,14.0,14.0,14.0,16.0,19.0,20.0,20.0,20.0],"rod":[10.0,12.0,15.0,17.0,20.0,25.0,25.0,30.0,35.0,40.0,50.0],"c":[104.0,66.0,46.0,34.0,29.0,26.0,20.0,14.0,11.0,10.0,9.2]},{"id":"stenseal-2pu-310","n":"StenSeal 2PU 310","r":"E03.13 (20261124)","d":1.58,"pk":[{"n":"10 kg","kg":10.0}],"tk":10.0,"tl":null,"w":[8.0,10.0,12.0,14.0,16.0,18.0,20.0,24.0,28.0,32.0,36.0],"sd":[8.0,10.0,12.0,14.0,14.0,14.0,16.0,19.0,20.0,20.0,20.0],"rod":[10.0,12.0,15.0,17.0,20.0,25.0,25.0,30.0,35.0,40.0,50.0],"c":[98.0,63.0,43.0,32.0,28.0,25.0,19.0,13.0,11.0,9.8,8.7]},{"id":"stenseal-2pu-311","n":"StenSeal 2PU 311","r":"E03.13 (20261124)","d":1.58,"pk":[{"n":"10 kg","kg":10.0}],"tk":10.0,"tl":null,"w":[8.0,10.0,12.0,14.0,16.0,18.0,20.0,24.0,28.0,32.0,36.0],"sd":[8.0,10.0,12.0,14.0,14.0,14.0,16.0,19.0,20.0,20.0,20.0],"rod":[10.0,12.0,15.0,17.0,20.0,25.0,25.0,30.0,35.0,40.0,50.0],"c":[98.0,63.0,43.0,32.0,28.0,25.0,19.0,13.0,11.0,9.8,8.7]},{"id":"stenseal-asr","n":"StenSeal ASR","r":"E02.10 (20261117)","d":1.2,"pk":[{"n":"12 kg","kg":12.0}],"tk":null,"tl":null,"w":[],"sd":[],"rod":[],"c":[]},{"id":"stenseal-atr","n":"StenSeal ATR","r":"E02.9 (20261117)","d":1.4,"pk":[],"tk":null,"tl":null,"w":[],"sd":[],"rod":[],"c":[]},{"id":"stenseal-brd","n":"StenSeal BRD","r":"E03.7 (20261117)","d":1.23,"pk":[{"n":"11 kg","kg":11.0}],"tk":null,"tl":null,"w":[],"sd":[],"rod":[],"c":[]},{"id":"stenseal-pu-102","n":"StenSeal PU 102","r":"E03.13 (20261124)","d":1.2,"pk":[{"n":"Sausage/Sosis 600 ml","l":0.6}],"tk":null,"tl":null,"w":[],"sd":[],"rod":[],"c":[]},{"id":"stenseal-pu-202","n":"StenSeal PU 202","r":"E03.14 (20261201)","d":1.28,"pk":[{"n":"Sausage/Sosis 600 ml","l":0.6}],"tk":null,"tl":null,"w":[],"sd":[],"rod":[],"c":[]},{"id":"stenseal-pu-300","n":"StenSeal PU 300","r":"E03.12 (20261118)","d":1.3,"pk":[{"n":"Sausage/Sosis 600 ml","l":0.6}],"tk":null,"tl":null,"w":[],"sd":[],"rod":[],"c":[]},{"id":"stenseal-pu-jfr-lv","n":"StenSeal PU JFR-LV","r":"E03.14 (20261124)","d":1.48,"pk":[{"n":"14 kg","kg":14.0},{"n":"Sausage/Sosis 600 ml","l":0.6}],"tk":14.0,"tl":null,"w":[8.0,10.0,12.0,14.0,16.0,18.0,20.0,24.0,28.0,32.0,36.0],"sd":[6.0,8.0,9.0,11.0,12.0,14.0,16.0,16.0,16.0,16.0,16.0],"rod":[10.0,12.0,15.0,17.0,20.0,25.0,25.0,30.0,35.0,40.0,50.0],"c":[197.0,118.0,87.0,61.0,49.0,37.0,29.0,24.0,21.0,18.0,16.0]},{"id":"stenseal-pu-jfr-ns","n":"StenSeal PU JFR-NS","r":"E03.14 (20261124)","d":1.45,"pk":[{"n":"14 kg","kg":14.0},{"n":"Sausage/Sosis 600 ml","l":0.6}],"tk":14.0,"tl":null,"w":[8.0,10.0,12.0,14.0,16.0,18.0,20.0,24.0,28.0,32.0,36.0],"sd":[6.0,8.0,9.0,11.0,12.0,14.0,16.0,16.0,16.0,16.0,16.0],"rod":[10.0,12.0,15.0,17.0,20.0,25.0,25.0,30.0,35.0,40.0,50.0],"c":[201.0,120.0,89.0,62.0,50.0,38.0,30.0,25.0,21.0,18.0,16.0]},{"id":"stenseal-pu-jfr","n":"StenSeal PU JFR","r":"E03.14 (20261124)","d":1.49,"pk":[{"n":"14 kg","kg":14.0},{"n":"Sausage/Sosis 600 ml","l":0.6}],"tk":14.0,"tl":null,"w":[8.0,10.0,12.0,14.0,16.0,18.0,20.0,24.0,28.0,32.0,36.0],"sd":[6.0,8.0,9.0,11.0,12.0,14.0,16.0,16.0,16.0,16.0,16.0],"rod":[10.0,12.0,15.0,17.0,20.0,25.0,25.0,30.0,35.0,40.0,50.0],"c":[195.0,117.0,86.0,61.0,48.0,37.0,29.0,24.0,20.0,18.0,16.0]},{"id":"stenseal-si-110","n":"StenSeal SI 110","r":"E03.13 (20261117)","d":1.2,"pk":[{"n":"Can/Teneke 18.1 L","l":18.1},{"n":"Drum/Varil 189 L","l":189},{"n":"Drum/Varil 199.5 L","l":199.5},{"n":"Sausage/Sosis 600 ml","l":0.6}],"tk":null,"tl":0.6,"w":[8.0,10.0,12.0,14.0,16.0,18.0,20.0,24.0,28.0,32.0,36.0],"sd":[7.0,7.0,7.0,7.0,8.0,9.0,10.0,12.0,13.0,13.0,13.0],"rod":[10.0,12.0,15.0,17.0,20.0,25.0,25.0,30.0,35.0,40.0,50.0],"c":[10.0,8.5,7.1,6.1,4.6,3.7,3.0,2.0,1.6,1.4,1.2]},{"id":"stenseal-si-111","n":"StenSeal SI 111","r":"E03.13 (20261117)","d":1.27,"pk":[{"n":"Can/Teneke 18.1 L","l":18.1},{"n":"Drum/Varil 189 L","l":189},{"n":"Drum/Varil 199.5 L","l":199.5},{"n":"Sausage/Sosis 600 ml","l":0.6}],"tk":null,"tl":0.6,"w":[8.0,10.0,12.0,14.0,16.0,18.0,20.0,24.0,28.0,32.0,36.0],"sd":[7.0,7.0,7.0,7.0,8.0,9.0,10.0,12.0,13.0,13.0,13.0],"rod":[10.0,12.0,15.0,17.0,20.0,25.0,25.0,30.0,35.0,40.0,50.0],"c":[10.0,8.5,7.1,6.1,4.6,3.7,3.0,2.0,1.6,1.4,1.2]}];
+const T={
+EN:{sub:"Offline guide · values taken from the product TDS",tc:"Calculator",tp:"Project",tm:"More",
+md1:"Joint size → quantity",md2:"Quantity → packs and coverage",l8:"Calculate from",l1:"Product",l6:"Pack type",l2:"Joint width",l5:"Sealant depth (from drawing)",l7:"Joint unit",l3:"Length (m)",l4:"Waste (%)",l9:"Quantity requested",l10:"Unit",
+lp:"Unit price (optional)",lpu:"Price per",pk:"pack",
+frm:"By density formula",pks:"Packs needed",tds:"By TDS table",pm:"Product per metre",dep:"Sealant depth",rod:"Backer rod Ø",cov:"Covers (waste deducted)",cost:"Cost",rv:"TDS revision",
+ver:"Checked against TDS table",unv:"Not verified against a TDS table: enter depth manually",cu:"Formula only: depth differs from TDS",cd:"Custom depth: TDS table comparison not shown",wd:"Width is not a TDS table size, so the table method is not shown",oor:"Width is outside the TDS table range",nd:"Enter sealant depth for this product",dv:"TDS recommends",s1:"TDS recommended",s2:"your input",nop:"Pack size not in TDS",
+m:"m",add:"Add to project",added:"Added to project",
+nt:"Estimate only. Confirm against the current TDS revision before quoting. Waste is added on top of the net quantity.",
+lps:"Project",lpn:"Project name",lcu:"Currency",lin:"Incoterm / terms",lno:"Notes",np:"New project",dp:"Delete this project",cp:"Copy summary (English)",copied:"Copied",
+empty:"No items yet. Calculate on the first tab and press “Add to project”.",total:"Total",nopr:"item(s) without a price are not included",delq:"Delete this project?",dell:"Remove",priced:"Price",
+bkt:"Backup",bkn:"Your projects and prices are stored only on this phone. If the phone is reset or the app is deleted they are lost. Export a backup now and then and keep it somewhere safe.",ex:"Copy backup text",dl:"Download backup file",lim:"Restore: paste backup text here, or choose a file",im:"Restore from backup",imok:"Restored",imbad:"Not a valid backup",imq:"Replace everything on this phone with the backup?",
+abt:"About",abn:"Product data comes from the Stenkim TDS documents (EN revisions dated 17 Nov – 1 Dec 2026). Prices are never preloaded; everything you enter stays on this device. Always check the current TDS before quoting.",stor:"Storage unavailable: nothing will be saved",pn0:"Project"},
+TR:{sub:"Offline rehber · değerler ürün TDS’lerinden alınmıştır",tc:"Hesaplayıcı",tp:"Proje",tm:"Diğer",
+md1:"Derz ölçüsü → miktar",md2:"Miktar → ambalaj ve kapsama",l8:"Hesaplama yöntemi",l1:"Ürün",l6:"Ambalaj",l2:"Derz genişliği",l5:"Dolgu derinliği (çizimden)",l7:"Derz birimi",l3:"Uzunluk (m)",l4:"Fire (%)",l9:"İstenen miktar",l10:"Birim",
+lp:"Birim fiyat (isteğe bağlı)",lpu:"Fiyat birimi",pk:"ambalaj",
+frm:"Yoğunluk formülüne göre",pks:"Gereken ambalaj",tds:"TDS tablosuna göre",pm:"Metre başına ürün",dep:"Dolgu derinliği",rod:"Backer rod Ø",cov:"Kapsama (fire düşülmüş)",cost:"Maliyet",rv:"TDS revizyonu",
+ver:"TDS tablosuyla doğrulandı",unv:"TDS tablosuyla doğrulanmadı: derinliği elle girin",cu:"Sadece formül: derinlik TDS’den farklı",cd:"Özel derinlik: TDS tablo karşılaştırması gösterilmiyor",wd:"Genişlik TDS tablo ölçüsü değil, tablo yöntemi gösterilmiyor",oor:"Genişlik TDS tablosunun aralığı dışında",nd:"Bu ürün için dolgu derinliğini girin",dv:"TDS önerisi",s1:"TDS önerisi",s2:"sizin girdiniz",nop:"Ambalaj boyutu TDS’de yok",
+m:"m",add:"Projeye ekle",added:"Projeye eklendi",
+nt:"Yalnızca tahmindir. Teklif vermeden önce güncel TDS revizyonunu kontrol edin. Fire net miktarın üzerine eklenir.",
+lps:"Proje",lpn:"Proje adı",lcu:"Para birimi",lin:"Incoterm / şartlar",lno:"Notlar",np:"Yeni proje",dp:"Bu projeyi sil",cp:"Özeti kopyala (İngilizce)",copied:"Kopyalandı",
+empty:"Henüz kalem yok. İlk sekmede hesaplayın ve “Projeye ekle”ye basın.",total:"Toplam",nopr:"kalemin fiyatı yok, toplama dahil değil",delq:"Bu proje silinsin mi?",dell:"Kaldır",priced:"Fiyat",
+bkt:"Yedek",bkn:"Projeleriniz ve fiyatlarınız yalnızca bu telefonda saklanır. Telefon sıfırlanırsa ya da uygulama silinirse kaybolur. Ara sıra yedek alıp güvenli bir yerde saklayın.",ex:"Yedek metnini kopyala",dl:"Yedek dosyasını indir",lim:"Geri yükleme: yedek metnini buraya yapıştırın ya da dosya seçin",im:"Yedekten geri yükle",imok:"Geri yüklendi",imbad:"Geçerli bir yedek değil",imq:"Bu telefondaki her şey yedekle değiştirilsin mi?",
+abt:"Hakkında",abn:"Ürün verileri Stenkim TDS dokümanlarından alınmıştır (EN revizyonları 17 Kasım – 1 Aralık 2026). Fiyatlar önceden yüklenmez; girdiğiniz her şey bu cihazda kalır. Teklif vermeden önce güncel TDS’yi kontrol edin.",stor:"Depolama kullanılamıyor: hiçbir şey kaydedilmeyecek",pn0:"Proje"}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=el=>{const v=parseFloat(String(el.value).replace(",",".").trim());return isFinite(v)?v:0};
+const LS="stenguide.v1";let S,LAST=null,tab="c";
+const t=()=>T[S.lg];
+const fmt=(n,k=1)=>Number(n).toLocaleString(S.lg=="TR"?"tr-TR":"en-US",{maximumFractionDigits:k});
+const money=n=>Number(n).toLocaleString(S.lg=="TR"?"tr-TR":"en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let storeOK=true;
+function load(){let raw=null;try{raw=localStorage.getItem(LS)}catch(e){storeOK=false}
+ try{S=raw?JSON.parse(raw):null}catch(e){S=null}
+ if(!S||typeof S.projects!=="object"||!S.projects)S={v:1,lg:"EN",cur:null,projects:{}};
+ if(!S.lg||!T[S.lg])S.lg="EN";
+ if(!S.cur||!S.projects[S.cur]){const k=Object.keys(S.projects);if(k.length)S.cur=k[0];else newProject(false)}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));storeOK=true}catch(e){storeOK=false}$("sv").textContent=storeOK?"":t().stor}
+function newProject(sv=true){const id=uid(),n=Object.keys(S.projects).length+1;S.projects[id]={id,name:(T[S.lg]||T.EN).pn0+" "+n,cur:"EUR",inco:"",notes:"",lines:[],ts:Date.now()};S.cur=id;if(sv)save()}
+const P=()=>S.projects[S.cur];
+
+/* ---------- calculation ---------- */
+function interp(xs,ys,x){for(let i=1;i<xs.length;i++)if(x<=xs[i]){const f=(x-xs[i-1])/(xs[i]-xs[i-1]);return ys[i-1]+f*(ys[i]-ys[i-1])}return ys[ys.length-1]}
+function cnt(kg,p,dens){return Math.ceil((p.kg?kg/p.kg:kg/dens/p.l)-1e-9)}
+function compute(s){
+ const x=DATA[s.pid],p=x.pk[s.pk],w=s.w,k=1+(s.f||0)/100,hasT=x.w.length>0;
+ const inR=hasT&&w>=x.w[0]&&w<=x.w[x.w.length-1];
+ const rec=inR?interp(x.w,x.sd,w):0,d=s.d>0?s.d:rec;
+ const r={x,p,w,d,rec,hasT,inR,usedIn:s.d>0,ok:false};
+ if(s.mode==="q"){
+  if(!(s.q>0))return r;
+  r.kgT=s.qu==="kg"?s.q:s.q*x.d;r.lT=r.kgT/x.d;
+  if(w>0&&d>0)r.cover=r.lT/k/(w*d/1000);
+  r.ok=true;
+ }else{
+  if(!(w>0&&s.L>0))return r;
+  if(!(d>0)){r.needDepth=true;return r}
+  const lpm=w*d/1000;r.pm=lpm*x.d;r.lT=lpm*s.L*k;r.kgT=r.pm*s.L*k;
+  const i=x.w.indexOf(w);
+  if(inR&&i>=0&&!(s.d>0&&Math.abs(s.d-x.sd[i])>1e-9)&&p&&x.c[i]>0){
+   const sets=s.L*k/x.c[i],kt=x.tk?sets*x.tk:sets*x.tl*x.d;r.tdsPacks=cnt(kt,p,x.d)}
+  if(inR){r.rod=x.rod[x.w.findIndex(v=>v>=w)]}
+  r.ok=true;
+ }
+ r.packs=p?cnt(r.kgT,p,x.d):null;
+ r.verified=s.mode!=="q"&&inR&&(!(s.d>0)||(x.w.indexOf(w)>=0&&Math.abs(s.d-x.sd[x.w.indexOf(w)])<1e-9));
+ return r}
+const qtyFor=(o,pu)=>pu==="kg"?o.kgT:pu==="L"?o.lT:o.packs;
+function costOf(o,pr,pu){if(!(pr>0))return null;const q=qtyFor(o,pu);return q==null?null:q*pr}
+
+/* ---------- calculator view ---------- */
+function readForm(){const u=+$("u").value;
+ return{pid:+$("p").value,pk:+$("k").value,mode:$("md").value,w:num($("w"))*u,d:num($("d"))*u,L:num($("L")),f:num($("f")),q:num($("q")),qu:$("qu").value,u}}
+function fillPacks(){const x=DATA[+$("p").value];
+ $("k").innerHTML=x.pk.length?x.pk.map((q,i)=>`<option value="${i}">${esc(q.n)} ≈ ${q.l?fmt(q.l*x.d,2)+" kg":fmt(q.kg/x.d,2)+" L"}</option>`).join(""):`<option value="-1">${esc(t().nop)}</option>`}
+function calc(){
+ const s=readForm(),T_=t(),x=DATA[s.pid],un=s.u==10?"cm":"mm",u=s.u;
+ S.ui={pid:s.pid,f:$("f").value,u:s.u,md:s.mode};save();
+ const qm=s.mode==="q";$("qb").hidden=!qm;$("lb").hidden=qm;
+ const r=compute(s);let h="";
+ if(r.hasT&&s.w>0&&!r.inR)h+=`<div class="wn">${T_.oor} (${fmt(x.w[0]/u)}–${fmt(x.w[x.w.length-1]/u)} ${un})</div>`;
+ if(!qm&&r.inR&&s.d>0){const rc=r.rec;if(Math.abs(s.d-rc)>Math.max(1,rc*0.1))h+=`<div class="wn">${T_.dv} ${fmt(rc/u)} ${un} (${fmt(s.w/u)} ${un})</div>`}
+ LAST=null;$("add").disabled=true;
+ if(!r.ok){
+  if(r.needDepth)h+=`<div class="wn">${T_.nd}</div><div class="note">${T_.unv}</div>`;
+  $("out").innerHTML=h;$("out").hidden=!h;return}
+ const pr=num($("pr")),pu=$("pu").value;
+ if(qm){h+=`<div class="big"><span>${T_.l9}</span><b>${fmt(r.kgT)} kg · ${fmt(r.lT)} L</b></div>`;
+  if(r.p)h+=`<div class="big"><span>${T_.pks} (${esc(r.p.n)})</span><b>${r.packs}</b></div>`;
+  if(r.cover)h+=`<div class="big"><span>${T_.cov}</span><b>${fmt(r.cover,0)} ${T_.m}</b></div><div class="note">${T_.dep}: ${fmt(r.d/u)} ${un}</div>`}
+ else{h+=`<div class="big"><span>${T_.frm}</span><b>${fmt(r.kgT)} kg</b></div><div class="big"><span></span><span>${fmt(r.lT)} L</span></div>`;
+  if(r.p)h+=`<div class="big"><span>${T_.pks} (${esc(r.p.n)})</span><b>${r.packs}</b></div>`;
+  if(r.tdsPacks!=null)h+=`<div class="big"><span>${T_.tds}</span><b>${r.tdsPacks}</b></div>`;
+  else if(r.inR)h+=`<div class="note">${s.d>0?T_.cd:T_.wd}</div>`;
+  h+=`<div class="big"><span>${T_.pm}</span><span>${fmt(r.pm*1000,0)} g/${T_.m}</span></div><div class="big"><span>${T_.dep}</span><span>${fmt(r.d/u)} ${un} (${r.usedIn?T_.s2:T_.s1})</span></div>`;
+  if(r.rod)h+=`<div class="big"><span>${T_.rod}</span><span>${fmt(r.rod/u)} ${un}</span></div>`}
+ const c=costOf(r,pr,pu);
+ if(c!=null)h+=`<div class="big"><span>${T_.cost} (${fmt(pr,2)} ${esc(P().cur)}/${pu==="pk"?T_.pk:pu})</span><b>${money(c)} ${esc(P().cur)}</b></div>`;
+ if(!qm)h+=`<div style="margin-top:8px"><span class="tag ${r.verified?"ok":"wn"}">${r.verified?T_.ver:(r.inR?T_.cu:T_.unv)}</span></div>`;
+ h+=`<div class="note">${T_.rv}: ${esc(x.r||"–")}</div>`;
+ $("out").innerHTML=h;$("out").hidden=false;
+ LAST={s:{...s,pr,pu},r};$("add").disabled=false}
+function addLine(){if(!LAST)return;const{s,r}=LAST;
+ P().lines.push({id:uid(),s,snap:{n:r.x.n,rev:r.x.r,kgT:r.kgT,lT:r.lT,packs:r.packs,pack:r.p?r.p.n:null,d:r.d,pm:r.pm??null,rod:r.rod??null}});
+ P().ts=Date.now();save();badge();toast(t().added)}
+
+/* ---------- project view ---------- */
+function spec(l){const s=l.s,f=v=>fmt(v);
+ return s.mode==="q"?`${f(s.q)} ${s.qu}`:`${f(s.w)}×${f(l.snap.d)} mm · ${f(s.L)} m · +${f(s.f)}%`}
+function lineCost(l){return costOf(l.snap,l.s.pr,l.s.pu)}
+function renderProject(){const T_=t(),pr=P();
+ $("ps").innerHTML=Object.values(S.projects).sort((a,b)=>b.ts-a.ts).map(p=>`<option value="${p.id}" ${p.id===S.cur?"selected":""}>${esc(p.name)}</option>`).join("");
+ $("pn").value=pr.name;$("cu").value=pr.cur;$("in").value=pr.inco;$("no").value=pr.notes;
+ renderLines()}
+function renderLines(){const T_=t(),pr=P();
+ if(!pr.lines.length){$("lines").innerHTML=`<div class="note">${T_.empty}</div>`;$("tot").innerHTML="";return}
+ $("lines").innerHTML=pr.lines.map(l=>{const sn=l.snap;
+  return `<div class="line" data-id="${l.id}"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(sn.n)}</h3><button class="del" data-del="${l.id}">${T_.dell}</button></div>
+  <div class="sp">${esc(spec(l))}</div>
+  <div class="sp">${fmt(sn.kgT)} kg · ${fmt(sn.lT)} L${sn.pack?` · ${sn.packs} × ${esc(sn.pack)}`:""}</div>
+  <div class="pr"><input data-pr="${l.id}" type="text" inputmode="decimal" placeholder="${T_.priced}" value="${l.s.pr>0?l.s.pr:""}"><select data-pu="${l.id}"><option value="kg">${esc(pr.cur)}/kg</option><option value="L">${esc(pr.cur)}/L</option><option value="pk">${esc(pr.cur)}/${T_.pk}</option></select></div>
+  <div class="cost" id="c-${l.id}"></div></div>`}).join("");
+ pr.lines.forEach(l=>{const sel=document.querySelector(`[data-pu="${l.id}"]`);if(sel)sel.value=l.s.pu});
+ updTotals()}
+function updTotals(){const T_=t(),pr=P();let tot=0,miss=0;
+ pr.lines.forEach(l=>{const c=lineCost(l),el=$("c-"+l.id);if(c==null){miss++;if(el)el.textContent=""}else{tot+=c;if(el)el.textContent=money(c)+" "+pr.cur}});
+ $("tot").innerHTML=`<div class="tot"><span>${T_.total}</span><span>${money(tot)} ${esc(pr.cur)}</span></div>${miss?`<div class="note wn">${miss} ${T_.nopr}</div>`:""}`}
+function summary(){const pr=P();let o=`${pr.name}${pr.inco?" · "+pr.inco:""}\n`;let tot=0;
+ pr.lines.forEach((l,i)=>{const sn=l.snap,s=l.s,c=lineCost(l);if(c!=null)tot+=c;
+  const q=s.mode==="q"?`${s.q} ${s.qu}`:`joint ${s.w}×${+sn.d.toFixed(1)} mm, ${s.L} m, +${s.f}% waste`;
+  o+=`${i+1}. ${sn.n} (TDS ${sn.rev||"-"}): ${q} = ${(+sn.kgT.toFixed(1))} kg / ${(+sn.lT.toFixed(1))} L${sn.pack?` = ${sn.packs} × ${sn.pack}`:""}${c!=null?` · ${(+s.pr)} ${pr.cur}/${s.pu==="pk"?"pack":s.pu} = ${c.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})} ${pr.cur}`:""}\n`});
+ if(tot>0)o+=`Total: ${tot.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})} ${pr.cur}\n`;
+ if(pr.notes)o+=`Notes: ${pr.notes}\n`;return o.trim()}
+
+/* ---------- misc ---------- */
+let tt;function toast(m){const e=$("ts");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1600)}
+async function copy(txt){try{await navigator.clipboard.writeText(txt);return true}catch(e){const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}}
+function badge(){const n=P().lines.length;$("tb-p").textContent=t().tp+(n?` (${n})`:"")}
+function txt(){const T_=t();$("sub").textContent=T_.sub;
+ $("tb-c").textContent=T_.tc;$("tb-m").textContent=T_.tm;badge();
+ [["l1","l1"],["l2","l2"],["l3","l3"],["l4","l4"],["l5","l5"],["l6","l6"],["l7","l7"],["l8","l8"],["l9","l9"],["l10","l10"],["lp","lp"],["lpu","lpu"],["lps","lps"],["lpn","lpn"],["lcu","lcu"],["lin","lin"],["lno","lno"],["nt","nt"],["add","add"],["np","np"],["dp","dp"],["cp","cp"],["bkt","bkt"],["bkn","bkn"],["ex","ex"],["dl","dl"],["lim","lim"],["im","im"],["abt","abt"],["abn","abn"]].forEach(([i,k])=>$(i).textContent=T_[k]);
+ $("md").options[0].textContent=T_.md1;$("md").options[1].textContent=T_.md2;$("pu").options[2].textContent=T_.pk;
+ $("d").placeholder=S.lg=="TR"?"TDS değeri":"TDS default";$("pr").placeholder="0.00";$("ver").textContent="v"+VER;$("sv").textContent=storeOK?"":T_.stor}
+function show(v){tab=v;["c","p","m"].forEach(k=>{$("v-"+k).hidden=k!==v;$("tb-"+k).classList.toggle("on",k===v)});if(v==="p")renderProject();if(v==="c")calc();window.scrollTo(0,0)}
+function init(){load();
+ $("lg").value=S.lg;
+ $("p").innerHTML=DATA.map((x,i)=>`<option value="${i}">${esc(x.n)}${x.w.length?"":" *"}</option>`).join("");
+ if(S.ui){if(DATA[S.ui.pid])$("p").value=String(S.ui.pid);if(S.ui.f!=null)$("f").value=S.ui.f;if(S.ui.u)$("u").value=String(S.ui.u);if(S.ui.md)$("md").value=S.ui.md}
+ fillPacks();txt();calc();
+ $("lg").onchange=e=>{S.lg=e.target.value;save();txt();fillPacks();if(tab==="p")renderProject();calc()};
+ ["tb-c","tb-p","tb-m"].forEach(id=>$(id).onclick=()=>show(id.slice(3)));
+ $("p").addEventListener("change",()=>{fillPacks();calc()});
+ ["md","k","qu","u","w","d","L","f","q","pr","pu"].forEach(i=>{$(i).addEventListener("input",calc);$(i).addEventListener("change",calc)});
+ $("add").onclick=addLine;
+ $("ps").onchange=e=>{S.cur=e.target.value;save();renderProject();badge()};
+ $("pn").oninput=e=>{P().name=e.target.value||t().pn0;P().ts=Date.now();save()};
+ $("pn").onchange=()=>renderProject();
+ $("cu").oninput=e=>{P().cur=(e.target.value||"EUR").toUpperCase();save();renderLines();calc()};
+ $("cu").onchange=()=>renderProject();
+ $("in").oninput=e=>{P().inco=e.target.value;save()};
+ $("no").oninput=e=>{P().notes=e.target.value;save()};
+ $("np").onclick=()=>{newProject();renderProject();badge()};
+ $("dp").onclick=()=>{if(!confirm(t().delq))return;delete S.projects[S.cur];S.cur=null;const k=Object.keys(S.projects);if(k.length)S.cur=k[0];else newProject(false);save();renderProject();badge()};
+ $("cp").onclick=async()=>{toast(await copy(summary())?t().copied:"✗")};
+ $("lines").addEventListener("input",e=>{const id=e.target.dataset.pr||e.target.dataset.pu;if(!id)return;const l=P().lines.find(x=>x.id===id);if(!l)return;
+  if(e.target.dataset.pr)l.s.pr=num(e.target);else l.s.pu=e.target.value;save();updTotals()});
+ $("lines").addEventListener("click",e=>{const id=e.target.dataset.del;if(!id)return;P().lines=P().lines.filter(x=>x.id!==id);save();renderProject();badge()});
+ $("ex").onclick=async()=>{toast(await copy(JSON.stringify(S))?t().copied:"✗")};
+ $("dl").onclick=()=>{const b=new Blob([JSON.stringify(S)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="stenguide-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove()};
+ $("imf").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("imt").value=r.result};r.readAsText(f)};
+ $("im").onclick=()=>{let o;try{o=JSON.parse($("imt").value)}catch(e){o=null}
+  if(!o||typeof o.projects!=="object"||!o.projects||!Object.keys(o.projects).length){toast(t().imbad);return}
+  if(!confirm(t().imq))return;S=o;if(!S.lg||!T[S.lg])S.lg="EN";if(!S.cur||!S.projects[S.cur])S.cur=Object.keys(S.projects)[0];save();$("lg").value=S.lg;txt();fillPacks();calc();toast(t().imok)};
+ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}
+init();
+</script>
+</body>
+</html>
