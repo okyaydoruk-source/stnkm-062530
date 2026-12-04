@@ -222,11 +222,20 @@ const P=()=>S.projects[S.cur];
 const hasData=()=>Object.values(S.projects).some(p=>p.entries.length)||Object.keys(S.prices).length>0||S.contacts.length>0||Object.keys(S.ab).length>0;
 
 /* ---------- prices (remembered per product, per currency) ---------- */
-function getPrice(key){const p=S.prices[key];return p&&p.cur===P().cur?p:null}
-function setPrice(key,pr,pu){if(!key)return;if(pr>0)S.prices[key]={pr,pu,cur:P().cur};else delete S.prices[key]}
+function getPrice(key){const c=P().cur,p=S.prices[key+"|"+c];if(p)return p;const o=S.prices[key];return o&&o.cur===c?o:null}
+function setPrice(key,pr,pu){if(!key)return;const k=key+"|"+P().cur;if(pr>0)S.prices[k]={pr,pu,cur:P().cur};else delete S.prices[k]}
 
 /* ---------- packs and ordering ---------- */
 const KIND=[[/set/i,"set","set"],[/drum/i,"drum","varil"],[/cartridge|kartu[sş]/i,"cartridge","kartuş"],[/tube|sausage/i,"tube","sosis"],[/can\b|cans\b/i,"can","teneke"],[/bucket|pail/i,"bucket","kova"],[/bag|sack/i,"bag","torba"],[/container/i,"container","kap"]];
+const CURS=["EUR","USD"];
+function curSel(id){const c=P().cur,cs=CURS.includes(c)?CURS:CURS.concat(c);return `<label>${L("Currency","Para birimi")}</label><select id="${id}" class="cursel">${cs.map(x=>`<option value="${esc(x)}" ${x===c?"selected":""}>${esc(x)}</option>`).join("")}</select>`}
+document.addEventListener("change",e=>{const t=e.target;if(!t||!t.classList||!t.classList.contains("cursel"))return;
+ P().cur=t.value;save();if($("cu"))$("cu").value=t.value;
+ if($("pe"))renderEntries();
+ if($("p")&&$("v-c")&&$("md")){buildJ();J.keys={};calcJ()}
+ if($("ss")&&$("v-s")&&$("sa")){buildS();calcS()}
+ if(typeof curProd!=="undefined"&&curProd&&$("gPu")){const g=$("gPu");g.dataset.h="";const m=getPrice(curProd.id);$("gPr").value=m?m.pr:"";if(m)g.dataset.pu=m.pu;genCalc();if(m&&[...g.options].some(o=>o.value===m.pu))g.value=m.pu,genCalc()}
+ document.querySelectorAll(".cursel").forEach(s=>{if(s!==t)s.value=t.value})});
 const isPcs=p=>!!p&&/cartridge|kartu[sş]|tube|sausage|sosis/i.test(p.n||"");
 const unitOpts=(p,T)=>{const o=[["kg",T+"/kg"],["L",T+"/L"]];if(isPcs(p))o.push(["pc",T+"/"+L("pcs","adet")]);return o};
 function packLabel(p,lg){if(!p)return"";lg=lg||S.lg;const tr=lg==="TR",k=KIND.find(x=>x[0].test(p.n));const w=k?(tr?k[2]:k[1]):(tr?"ambalaj":"pack");const nf=n=>Number(n).toLocaleString(tr?"tr-TR":"en-US",{maximumFractionDigits:1});return(p.kg?nf(p.kg)+" kg":(p.l<1?nf(p.l*1000)+" mL":nf(p.l)+" L"))+" "+w}
@@ -430,7 +439,7 @@ function genUI(x){genCalc.ab=null;const r=parseRate(x.rate);
  <div id="gq" hidden><div class="row"><div><label>${L("Quantity","Miktar")}</label><input id="gQ" type="text" inputmode="decimal"></div><div><label>${L("Unit","Birim")}</label><select id="gQU"><option value="kg">kg</option><option value="L">L</option><option value="pc">${L("pcs","adet")}</option></select></div></div></div>
  </div><div class="card"><div class="sec">${L("Pack and waste","Ambalaj ve fire")}</div><div class="row"><div id="gwb"><label>${L("Waste (%)","Fire (%)")}</label><input id="gW" type="text" inputmode="decimal" value="${S.ui.gw!=null?esc(S.ui.gw):5}"></div><div>${pk?`<label>${L("Pack","Ambalaj")}</label><select id="gP">${pk}</select>`:""}</div></div>
  <div id="gab"></div></div><div class="card"><div class="sec">${L("Result","Sonuç")}</div><div id="gout"></div></div>
- <div class="card"><div class="sec">${L("Price","Fiyat")}</div><div class="row"><div><label>${L("Unit price (optional)","Birim fiyat (isteğe bağlı)")}</label><input id="gPr" type="text" inputmode="decimal" value="${mem?mem.pr:""}"></div><div><label>${L("Price per","Fiyat birimi")}</label><select id="gPu"><option value="kg">${esc(P().cur)}/kg</option><option value="L">${esc(P().cur)}/L</option></select></div></div>
+ <div class="card"><div class="sec">${L("Price","Fiyat")}</div>${curSel("cs-g")}<div class="row"><div><label>${L("Unit price (optional)","Birim fiyat (isteğe bağlı)")}</label><input id="gPr" type="text" inputmode="decimal" value="${mem?mem.pr:""}"></div><div><label>${L("Price per","Fiyat birimi")}</label><select id="gPu"><option value="kg">${esc(P().cur)}/kg</option><option value="L">${esc(P().cur)}/L</option></select></div></div>
  <div id="gcost"></div>
  <button class="act" id="gadd" disabled>${L("Add to project","Projeye ekle")}</button></div>`;
  if(mem)$("gPu").value=mem.pu;
@@ -489,6 +498,7 @@ function priceRow(a,b,lab){return `<div class="row"><div><label>${lab||L("Unit p
 function buildJ(){const u=ju();
  J.keys={};J.last=null;
  $("v-c").innerHTML=`<div class="card"><div class="sec">${L("Joint","Derz")}</div>
+  ${curSel("cs-j")}
   <label>${L("Calculate from","Hesaplama yöntemi")}</label><select id="md"><option value="j">${L("Joint size → quantity","Derz ölçüsü → miktar")}</option><option value="q">${L("Quantity → packs and coverage","Miktar → ambalaj ve kapsama")}</option></select>
   <label>${L("Product","Ürün")}</label><select id="p">${DATA.map((x,i)=>`<option value="${i}">${esc(x.n)}${x.w.length?"":" *"}</option>`).join("")}</select>
   <label>${L("Pack type","Ambalaj")}</label><select id="k"></select>
@@ -596,6 +606,7 @@ const role=r=>S.lg==="TR"?(ROLE_TR[r]||r):r,note=n=>n?(S.lg==="TR"?(NOTE_TR[n]||
 let SM=[],SA={};
 function buildS(){const u=S.ui.s||{};
  $("v-s").innerHTML=`<div class="card"><div class="sec">${L("System","Sistem")}</div>
+  ${curSel("cs-s")}
   <select id="ss">${SYS.map((s,i)=>`<option value="${i}">${esc(s.n)} · ${esc(S.lg==="TR"?s.ttr:s.t)}</option>`).join("")}</select>
   <p class="note" id="sdesc" style="margin:6px 0 0"></p>
   <div class="row"><div><label>${L("Area (m²)","Alan (m²)")}</label><input id="sa" type="text" inputmode="decimal"></div><div><label>${L("Waste (%)","Fire (%)")}</label><input id="sw" type="text" inputmode="decimal"></div></div></div>
@@ -665,12 +676,14 @@ function srcHtml(it){const tr=S.lg==="TR";
   if(s[0]==="tds"){const x=CBY[s[1]];if(!x)return"";const codes=docList(s[1]);const c=(tr&&codes.includes("Ttr"))?"Ttr":"Ten";
    return `<a href="${docUrl(s[1],c)}" target="_blank" rel="noopener">${esc(x.n)} · TDS ${esc(x.rev||"")}</a>`}
   return `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[2])}</a>`}).join(" · ")}
-function renderQ(){const q=($("qs")?$("qs").value:"").trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean),i=S.lg==="TR"?1:0;
- let h="";
- QAD.sec.forEach(sec=>{const items=QAD.qa.filter(x=>x.s===sec.id&&words.every(w=>(x.q[i]+" "+x.a[i]).toLowerCase().includes(w)));
+const nrm=s=>String(s||"").replace(/İ/g,"i").replace(/I/g,"i").toLowerCase().replace(/ı/g,"i").replace(/ç/g,"c").replace(/ğ/g,"g").replace(/ö/g,"o").replace(/ş/g,"s").replace(/ü/g,"u");
+function qaText(x){if(x._t)return x._t;const names=(x.src||[]).map(s=>s[0]==="tds"&&CBY[s[1]]?CBY[s[1]].n:(s[2]||"")).join(" ");return x._t=nrm(x.q.join(" ")+" "+x.a.join(" ")+" "+names)}
+function renderQ(){const q=nrm($("qs")?$("qs").value:"").trim(),words=q.split(/\s+/).filter(Boolean),i=S.lg==="TR"?1:0;
+ let h="",cnt=0;const all=QAD.qa.filter(x=>words.every(w=>qaText(x).includes(w))).length,open=words.length&&all<=3?" open":"";
+ QAD.sec.forEach(sec=>{const items=QAD.qa.filter(x=>x.s===sec.id&&words.every(w=>qaText(x).includes(w)));
   if(!items.length)return;h+=`<div class="ph">${esc(sec.t[i])}</div>`;
-  items.forEach(it=>{h+=`<details class="qa"><summary>${esc(it.q[i])}</summary><div class="qb">${renderAns(it.a[i])}<div class="src"><span class="badge st-${it.st}">${L(...STB[it.st])}</span> ${srcHtml(it)}</div></div></details>`})});
- $("qlist").innerHTML=h||`<div class="note">${L("Nothing found","Sonuç bulunamadı")}</div>`}
+  items.forEach(it=>{cnt++;h+=`<details class="qa"${open}><summary>${esc(it.q[i])}</summary><div class="qb">${renderAns(it.a[i])}<div class="src"><span class="badge st-${it.st}">${L(...STB[it.st])}</span> ${srcHtml(it)}</div></div></details>`})});
+ $("qlist").innerHTML=(words.length&&cnt?`<div class="note" style="margin:0 0 6px">${cnt} ${L("result(s)","sonuç")}</div>`:"")+(h||`<div class="note">${L("Nothing found","Sonuç bulunamadı")}</div>`)}
 
 /* ================= project ================= */
 const KINDN={joint:["Joint sealant","Derz dolgu"],system:["Floor system","Zemin sistemi"],item:["Product","Ürün"]};
