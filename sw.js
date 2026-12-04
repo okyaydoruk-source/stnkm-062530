@@ -1,7 +1,7 @@
 // StenGuide service worker: app shell is cached so the app opens offline.
 // Updates: the cached copy is served immediately and refreshed in the background,
 // so a new version appears the next time the app is opened.
-const CACHE = "stenguide-v4";
+const CACHE = "stenguide-v5";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
